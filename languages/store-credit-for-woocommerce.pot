@@ -1,0 +1,103 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Store credit for woocommerce\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-12-28 02:50+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.6.2; wp-6.1.1\n"
+"X-Domain: store-credit-for-woocommerce"
+
+#: admin/class-coupon.php:55
+msgid "Active"
+msgstr ""
+
+#: public/partials/popup.php:11
+msgid "Apply coupon"
+msgstr ""
+
+#: admin/class-coupon.php:50
+msgid "Credit remaining"
+msgstr ""
+
+#: admin/class-coupon.php:33
+msgid "Credit usage"
+msgstr ""
+
+#: admin/class-coupon.php:55
+msgid "Disabled"
+msgstr ""
+
+#: admin/class-coupon.php:49
+msgid "Email id"
+msgstr ""
+
+#: public/class-discount-validation.php:48
+msgid "Email id inserted is not associated with this coupon"
+msgstr ""
+
+#: admin/class-coupon.php:98
+msgid "Error in Store credit coupon"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://piwebsolution.com"
+msgstr ""
+
+#. URI of the plugin
+msgid "https://piwebsolution.com/store-credit"
+msgstr ""
+
+#: public/class-apply-coupon-overwrite.php:73
+#: public/class-discount-validation.php:39
+msgid "Insert email"
+msgstr ""
+
+#: public/partials/popup.php:4
+msgid "Insert the email id for which the coupon was issued"
+msgstr ""
+
+#: admin/class-coupon.php:64
+msgid "No data found"
+msgstr ""
+
+#. Description of the plugin
+msgid "Offer store credit"
+msgstr ""
+
+#: public/class-discount-validation.php:42
+msgid "Please insert Billing email id to use this coupon "
+msgstr ""
+
+#. Author of the plugin
+msgid "rajehsingh520"
+msgstr ""
+
+#: admin/class-coupon.php:48
+msgid "State"
+msgstr ""
+
+#: admin/class-coupon.php:27
+msgid "Store credit"
+msgstr ""
+
+#. Name of the plugin
+msgid "Store credit for woocommerce"
+msgstr ""
+
+#: public/class-apply-coupon-overwrite.php:73
+msgid ""
+"This coupon is associated with an email id, so please insert your Email id"
+msgstr ""
+
+#: admin/class-coupon.php:116
+msgid "Usage restriction >> Allowed emails cant be left empty"
+msgstr ""

@@ -1,0 +1,71 @@
+<?php
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
+class Pi_store_credit_discount_validation{
+
+    protected static $instance = null;
+
+    public static function get_instance( ) {
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+    protected function __construct( ){
+        add_filter( 'woocommerce_coupon_is_valid', [$this, 'validate'], 10, 3 );
+    }
+
+    function validate($return, $coupon, $discount){
+        if(!Pi_store_credit_discount::isCreditCoupon($coupon->get_id())) return $return;
+
+        $this->validateEmailId($coupon, $discount);
+        //throw new Exception( 'Test', WC_Coupon::E_WC_COUPON_USAGE_LIMIT_REACHED );
+        return $return;
+    }
+
+    function validateEmailId($coupon, $discount){
+
+        $this->validateEmailPresence($coupon, $discount);
+    }
+
+    function validateEmailPresence($coupon, $discount){
+        
+        $billing_email_id = $this->getEmailId( $coupon, $discount );
+
+        $button = '<button class="pi-open">'.__('Insert email', 'store-credit-for-woocommerce').'</button>';
+
+        if(empty($billing_email_id)){
+            throw new Exception( __('Please insert Billing email id to use this coupon ', 'store-credit-for-woocommerce').$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
+        }
+
+        $coupon_email_id = get_post_meta($coupon->get_id(), 'customer_email', true);
+
+        if(empty( $coupon_email_id ) || !in_array( $billing_email_id, $coupon_email_id)){
+            throw new Exception( __('Email id inserted is not associated with this coupon','store-credit-for-woocommerce').$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
+        }
+    }
+
+    function getEmailId( $coupon, $discount ){
+        $object = $discount->get_object();
+        $billing_email_id = '';
+        if ( $object instanceof WC_Order ) {
+            $billing_email_id = $object->get_billing_email();
+        } elseif(isset($_POST['billing_email'])) {
+            $billing_email_id = sanitize_text_field($_POST['billing_email']);
+            if(!empty($billing_email_id) && function_exists('WC') && is_object(WC()->session)){
+                WC()->session->set('billing_email', $billing_email_id);
+            }
+        }elseif(function_exists('WC') && is_object(WC()->session)){
+            $billing_email_id = WC()->session->get('billing_email', '');
+        }
+
+        return $billing_email_id;
+    }
+
+}
+
+Pi_store_credit_discount_validation::get_instance( );

@@ -1,0 +1,45 @@
+/**
+ * All of the CSS for your public-facing functionality should be
+ * included in this file.
+ */
+
+#pi-store-credit-email-form-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10000000;
+    background: rgba(100, 100, 100, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#pi-store-credit-email-form-header {
+    display: flex;
+    align-items: center;
+    background: #f00;
+    color: #fff;
+    padding: 10px;
+}
+
+#pi-store-credit-email-form-main {
+    background: #fff;
+}
+
+#pi-store-credit-email-form {
+    display: flex;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.pi-close {
+    margin-left: auto;
+    margin-right: 0px;
+}
+
+#sc_coupon,
+#sc_billing_email {
+    margin-right: 5px;
+}
