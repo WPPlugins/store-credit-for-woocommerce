@@ -34,3 +34,9 @@
 #store_credit_detail_table tr:nth-child(odd) {
     background-color: #fff;
 }
+
+#woocommerce-product-data ul.wc-tabs li.pi_store_credit_option_options a:before,
+#woocommerce-product-data ul.wc-tabs li.pi_store_credit_range_options a:before {
+    font-family: WooCommerce !important;
+    content: '\e01e' !important;
+}

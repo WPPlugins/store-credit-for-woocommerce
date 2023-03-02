@@ -8,6 +8,7 @@
 			this.close();
 			this.open();
 			this.submit();
+			this.applyCodeButton();
 		}
 
 		this.detectCouponAddedSuccess = function () {
@@ -84,11 +85,64 @@
 		this.updateCart = function () {
 			jQuery('[name=\'update_cart\']').prop('disabled', false).trigger('click');
 		}
+
+		this.applyCodeButton = function () {
+			jQuery(document).on('submit', '.apply-code-form', function (e) {
+				e.preventDefault();
+				var button = jQuery("input[type='submit']", this);
+				button.prop('disabled', true).css('opacity', 0.5);
+				var t = { coupon_code: '', billing_email: '', security: '' };
+				t.coupon_code = jQuery("input[name='coupon_code']", this).val();
+				t.billing_email = jQuery("input[name='billing_email']", this).val();
+				t.security = pi_sc_variables.apply_coupon_nonce;
+				jQuery.ajax({
+					type: "POST",
+					url: pi_sc_variables.wc_ajax_url.toString().replace("%%endpoint%%", "apply_coupon"),
+					data: t,
+					success: function (e) {
+						jQuery(".woocommerce-error, .woocommerce-message").remove();
+						jQuery(".store-credit-table").before(e);
+					},
+					dataType: "html"
+				}).always(function () {
+					button.prop('disabled', false).css('opacity', 1);
+				});
+			})
+		}
 	}
 
 	jQuery(function ($) {
 		var handlingCouponAppliedEventObj = new handlingCouponAppliedEvent();
 		handlingCouponAppliedEventObj.init();
+
+		var addToCartProductObj = new addToCartProduct();
+		addToCartProductObj.init();
 	});
+
+	function addToCartProduct() {
+		this.init = function () {
+			this.messageCount();
+		}
+
+		this.messageCount = function () {
+			var parent = this;
+			jQuery('#send_message').on('input propertychange', function () {
+				parent.message_characters_remaining();
+			});
+			this.message_characters_remaining();
+		}
+
+		this.message_characters_remaining = function () {
+			var field = jQuery("#sc-characters-remaining");
+			var charsRemaining = jQuery('#send_message').attr('maxlength');
+
+			var messageElement = jQuery('#send_message').val();
+			if (messageElement) {
+				charsRemaining -= messageElement.length;
+			}
+
+			field.text(charsRemaining);
+		}
+	}
 
 })(jQuery);

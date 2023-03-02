@@ -45,7 +45,7 @@ class Pi_store_credit_discount_validation{
         $coupon_email_id = get_post_meta($coupon->get_id(), 'customer_email', true);
 
         if(empty( $coupon_email_id ) || !in_array( $billing_email_id, $coupon_email_id)){
-            throw new Exception( __('Email id inserted is not associated with this coupon','store-credit-for-woocommerce').$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
+            throw new Exception( sprintf(__('Email id %s is not associated with this coupon','store-credit-for-woocommerce'), $billing_email_id).$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
         }
     }
 

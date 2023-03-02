@@ -97,7 +97,7 @@ class Store_Credit_For_Woocommerce_Admin {
 		 */
 		$screen = get_current_screen();
 
-		if($screen->id == 'shop_coupon'){
+		if($screen->id == 'shop_coupon' || $screen->id == 'product'){
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/store-credit-for-woocommerce-admin.js', array( 'jquery' ), $this->version, false );
 
 			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/store-credit-for-woocommerce-admin.css', array(), $this->version, 'all' );

@@ -9,21 +9,21 @@
  * that starts the plugin.
  *
  * @link              https://piwebsolution.com
- * @since             1.0.1
+ * @since             1.0.16
  * @package           Store_Credit_For_Woocommerce
  *
  * @wordpress-plugin
  * Plugin Name:       Store credit for woocommerce
  * Plugin URI:        https://piwebsolution.com/store-credit
  * Description:       Offer store credit 
- * Version:           1.0.1
- * Author:            rajehsingh520
+ * Version:           1.0.16
+ * Author:            PI Websolution
  * Author URI:        https://piwebsolution.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       store-credit-for-woocommerce
  * Domain Path:       /languages
- * WC tested up to: 7.2.0
+ * WC tested up to: 7.4.0
  */
 
 // If this file is called directly, abort.
@@ -53,10 +53,10 @@ if( ! is_plugin_active( 'woocommerce/woocommerce.php') ){
 
 /**
  * Currently plugin version.
- * Start at version 1.0.1 and use SemVer - https://semver.org
+ * Start at version 1.0.16 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.1' );
+define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.16' );
 
 /**
  * The code that runs during plugin activation.
@@ -85,6 +85,18 @@ register_deactivation_hook( __FILE__, 'deactivate_store_credit_for_woocommerce' 
  */
 require plugin_dir_path( __FILE__ ) . 'includes/class-store-credit-for-woocommerce.php';
 
+if(!function_exists('pisol_store_credit_plugin_link')){
+	add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ),  'pisol_store_credit_plugin_link' );
+
+	function pisol_store_credit_plugin_link( $links ) {
+		$links = array_merge( array(
+			'<a href="' .  admin_url( '/admin.php?page=pisol-store-credit-setting' )  . '">' . __( 'Settings', 'store-credit-for-woocommerce' ) . '</a>',
+			'<a style="color:#0a9a3e; font-weight:bold;" target="_blank" href="https://wordpress.org/support/plugin/store-credit-for-woocommerce/reviews/#bbp_topic_content">' . __( 'GIVE SUGGESTION','store-credit-for-woocommerce' ) . '</a>'
+		), $links );
+		return $links;
+	}
+}
+
 /**
  * Begins execution of the plugin.
  *
@@ -92,7 +104,7 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-store-credit-for-woocommer
  * then kicking off the plugin from this point in the file does
  * not affect the page life cycle.
  *
- * @since    1.0.1
+ * @since    1.0.16
  */
 function run_store_credit_for_woocommerce() {
 

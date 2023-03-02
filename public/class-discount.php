@@ -30,14 +30,18 @@ class Pi_store_credit_discount{
         $cart_item_qty = is_null( $cart_item ) ? 1 : $cart_item['quantity'];
 
         if ( wc_prices_include_tax() ) {
+            $cart_subtotal = WC()->cart->subtotal;
             $discount_percent = ( wc_get_price_including_tax( $cart_item['data'] ) * $cart_item_qty ) / WC()->cart->subtotal;
         } else {
+            $cart_subtotal = WC()->cart->subtotal_ex_tax;
             $discount_percent = ( wc_get_price_excluding_tax( $cart_item['data'] ) * $cart_item_qty ) / WC()->cart->subtotal_ex_tax;
         }
 
-        $amount = self::getUserAvailableDiscountAmount( $coupon );
+        $total_amount_available = self::getUserAvailableDiscountAmount( $coupon );
 
-        $discount = ( (float) $amount * $discount_percent ) / $cart_item_qty;
+        $amount_that_can_be_used = self::amountThatCanBeUsedInOneOrder( $coupon, $total_amount_available,  $cart_subtotal);
+
+        $discount = ( (float) $amount_that_can_be_used * $discount_percent ) / $cart_item_qty;
         
         return $discount;
     }
@@ -68,22 +72,59 @@ class Pi_store_credit_discount{
         
         if(empty( $orders )) return $amount;
 
-        $total_discount_given = self::getTotalDiscountAmount( $orders );
+        $total_discount_given = self::getTotalDiscountAmount( $orders,  $coupon->get_id());
 
         return $amount >= $total_discount_given ? ($amount - $total_discount_given) : 0;
 
     }
 
-    static function getTotalDiscountAmount( $orders_id ){
+    static function amountThatCanBeUsedInOneOrder( $coupon, $total_amount_available, $cart_sub_total ){
+
+        $restriction_type = get_post_meta( $coupon->get_id(), 'restrict_credit_amount_by', true);
+
+        $restricted_amount = get_post_meta( $coupon->get_id(), 'restricted_credit_amount', true);
+
+        if(empty($restricted_amount)) $restricted_amount = 0;
+
+        if(empty($restriction_type)) return $total_amount_available;
+
+        
+        if($restriction_type == 'fixed-amount'){
+            if($total_amount_available >= $restricted_amount){
+                return $restricted_amount;
+            }else{
+                return $total_amount_available;
+            }
+        }
+
+        if($restriction_type == 'percent-of-cart-subtotal'){
+            $percent_of_subtotal = (float)($restricted_amount * $cart_sub_total / 100);
+            if($total_amount_available >= $percent_of_subtotal){
+                return $cart_sub_total >= $percent_of_subtotal ? $percent_of_subtotal : $cart_sub_total;
+            }else{
+                return $total_amount_available;
+            }
+        }
+    }
+
+    static function getTotalDiscountAmount( $orders_id, $coupon_id ){
         $total_discount = 0;
         foreach( $orders_id as $order_id){
             $order = wc_get_order( $order_id );
 
             if(! $order ) continue;
 
-            $discount_given = $order->get_discount_total();
+            $coupons = $order->get_items( 'coupon' );
 
-            $total_discount += $discount_given;
+            if(empty( $coupons )) continue;
+
+            foreach ( $coupons as $item_id => $item ) :
+                $stored_coupon_data = $item->get_meta('coupon_data');
+                if($stored_coupon_data['id'] == $coupon_id){
+                    $discount_given = $item->get_discount();
+                    $total_discount += $discount_given;
+                }
+            endforeach;
         }
         return $total_discount;
     }

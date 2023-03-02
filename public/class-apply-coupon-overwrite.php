@@ -33,16 +33,43 @@ class Pi_store_credit_apply_coupon_overwrite{
          */
         add_action('wp_footer', [__CLASS__, 'popupForm']);
 
-        /**
-         * for time being we are forcing credit score coupon to be a individual usage coupon as we don't know how to get discount offered by each coupon individually in a order
-         */
-        add_filter( 'woocommerce_coupon_get_individual_use', [$this, 'forceIndividual'], 10, 2);
+       
     }
 
     static function removeDefaultApplyCouponEvent(){
+
+        self::setCurrentUserInSession();
+
         remove_action( 'wp_ajax_woocommerce_apply_coupon', array( 'WC_AJAX', 'apply_coupon' ) );
 		remove_action( 'wp_ajax_nopriv_woocommerce_apply_coupon', array( 'WC_AJAX', 'apply_coupon' ) );
 		remove_action( 'wc_ajax_apply_coupon', array( 'WC_AJAX', 'apply_coupon' ) );
+    }
+
+    static function setCurrentUserInSession(){
+        $current_user = wp_get_current_user();
+
+        if(function_exists('WC') && isset(WC()->session) && is_object(WC()->session)){
+            $session_email = WC()->session->get('billing_email', '');
+
+            if(!empty($session_email)){
+                return $session_email;
+            }elseif(!empty($current_user->user_email)){
+                WC()->session->set('billing_email', $current_user->user_email);
+                return $current_user->user_email; 
+            } 
+        }
+
+        return null;
+    }
+
+    static function getCurrentUserFromSession(){
+
+        if(function_exists('WC') && isset(WC()->session) && is_object(WC()->session)){
+            $session_email = WC()->session->get('billing_email', '');
+            return $session_email;
+        }
+
+        return null;    
     }
 
     public static function apply_coupon() {
@@ -52,10 +79,12 @@ class Pi_store_credit_apply_coupon_overwrite{
 		if ( ! empty( $_POST['coupon_code'] ) ) {
             $id = wc_get_coupon_id_by_code( wp_unslash( sanitize_text_field( $_POST['coupon_code'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
-            if(Pi_store_credit_discount::isCreditCoupon($id) && !isset($_POST['billing_email'])){
+            $session_email_id = self::getCurrentUserFromSession();
+
+            if(Pi_store_credit_discount::isCreditCoupon($id) && !( isset($_POST['billing_email']) || !empty($session_email_id)) ){
                 self::askForEmailId();
             }else{
-                WC()->cart->add_discount( wc_format_coupon_code( wp_unslash( sanitize_text_field( $_POST['coupon_code'] ) ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                WC()->cart->add_discount( wc_format_coupon_code( wp_unslash(  $_POST['coupon_code'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             }
 
 		} else {
@@ -79,13 +108,6 @@ class Pi_store_credit_apply_coupon_overwrite{
 
     static function popupForm(){
         include_once 'partials/popup.php';
-    }
-
-    static function forceIndividual($val, $coupon){
-        if(Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ){
-            return true;
-        }
-        return $val;
     }
 }
 

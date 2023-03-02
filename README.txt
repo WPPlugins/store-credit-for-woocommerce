@@ -1,14 +1,14 @@
-=== Store credit for woocommerce ===
+=== Store credit / Gift cards for woocommerce ===
 Contributors: rajeshsingh520
 Donate link: https://piwebsolution.com
-Tags: store credit, woocommerce, discount
+Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gift cards
 Requires at least: 3.0.1
 Tested up to: 6.1.1
-Stable tag: 1.0.1
+Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Offer store credit to customer that they can use till there credit finishes
+Offer store credit or gift cards to customer that they can use till there credit finishes
 
 == Description ==
 
@@ -25,3 +25,75 @@ Personal coupons are a good way to hack through the mental resistance of your cl
 * Sell Store Credit coupons to your customers for their own usage 
 
 * Allow multiple purchases per coupon
+
+* Send a unique Store Credit coupon to your customers by email.
+
+* Set minimum purchase amount to apply this store credit 
+
+* Set a Maximum purchase amount on which store credit can be used
+
+* Show all the store credit code in My account section
+
+* Apply store credit code with the click of simple button 
+
+* Automatically send a reminder email to customer informing them about the expiry date of there coupon, this reminder email will be send 7 days prior to the expiry date. you can configure the number of days before this reminder email should be send
+
+* Control the amount of store credit that can be used in single order.
+
+* Percent of order subtotal restriction: You can set a restriction that only 20% of the order subtotal can be paid by store credit and remaining amount has to be paid by the customer
+
+* Fixed Coste restriction: You can set a restriction that if you have given them a store credit of 100 $ then only 20 $ store credit can be used in single order 
+
+* Auto apply store credit if the user is logged in to his account and he has a store credit available 
+
+== Selling store credit on your website ==
+Gift cards are the perfect solution for both customers and businesses. Not only are they convenient for customers to purchase, but they also organically increase sales for the store. And now, with the WooCommerce Store credit plugin, it's never been easier to start selling gift cards on your WooCommerce store. In just a matter of minutes, you can have gift cards available for purchase on your website.
+
+* you can sell custom amount gift cart where customer will set the amount they want to buy.
+
+* you can predefine the amount of gift cards that user can buy
+
+* customer can specify the email id who will receive the gift coupon 
+
+* you can set the expiry days for the gift coupon, so if you set expiry to be 365 days then the store credit coupon will expire after 1 year of purchase
+
+
+== Frequently Asked Questions ==
+
+= Can I send email to customer regarding credit coupon ? =
+Yes, you can send email from within coupon "credit usage" tab
+
+= Can I set a Expiry date for a store credit =
+Yes, you can set a expiry date the store credit should be used by that date after that date it cant be used
+
+= Where can customer see there store credit =
+In the My Account > Store credit section user can see there all the store credit coupon and remaining amount in those coupons
+
+= Customer can apply coupon from My account > Store credit list =
+Yes customer can see all of there store credit coupon in My account > Store credit section and they can apply those coupon from there by the click of a button
+
+= Can I send reminder email to customer about there coupon expiry =
+Yes, plugin will auto send reminder email to all the customer whose coupon is about to expire within next 7 days (you can configure this number of days)
+
+= Can I restrict the amount of store credit can be used in single order =
+Yes you can restrict the amount by fixed amount, or a percentage of the order subtotal
+
+= I want to restrict the store credit to be only 50% of the order total and remaining has to be paid by the customer =
+Yes you can do that
+
+= Auto apply store credit =
+Yes, store credit will be auto applied if user is logged in to his account and he has a valid store credit coupon 
+
+= Can I disable auto apply feature for store credit =
+Yes you can disable this feature 
+
+= Can I sell Gift cart using this WooCommerce Gift cart plugin =
+Yes you can do that with this gift card WooCommerce free plugin
+
+= How do I allow customer to purchase gift cart/Store credit from my site =
+You can create a product of type Custom amount store credit or Predefined store credit and then customer can purchase this from your store like any normal product
+
+== Changelog ==
+
+= 1.0.14 =
+* Small content change
