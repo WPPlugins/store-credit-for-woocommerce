@@ -67,6 +67,8 @@ class Pi_store_credit_discount{
         if(empty($email_id)) return 0;
 
         $orders = get_post_meta($coupon->get_id(), $email_id);
+        //error_log(print_r($orders, true));
+        $orders = is_array($orders) ? array_unique($orders) : $orders;
 
         $amount = $coupon->get_amount();
         
@@ -113,6 +115,9 @@ class Pi_store_credit_discount{
             $order = wc_get_order( $order_id );
 
             if(! $order ) continue;
+
+            $status = $order->get_status();
+            if(in_array($status, ['trash', 'refunded', 'cancelled'])) continue;
 
             $coupons = $order->get_items( 'coupon' );
 

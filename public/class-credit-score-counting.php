@@ -29,13 +29,13 @@ class pi_store_credit_count{
             return;
         }
 
-        $coupons = $order->get_used_coupons();
+        $coupons = $order->get_coupon_codes();
 
-        if ( count( $order->get_coupon_codes() ) > 0 ) {
+        if ( count( $coupons ) > 0 ) {
             $has_recorded = $order->get_data_store()->get_recorded_coupon_usage_counts( $order );
 
             if(!$has_recorded){
-                foreach ( $order->get_coupon_codes() as $code ) {
+                foreach ( $coupons as $code ) {
                     if ( ! $code ) {
                         continue;
                     }
@@ -48,7 +48,11 @@ class pi_store_credit_count{
 
                     if(empty($billing_email)) continue;
 
-                    add_post_meta($coupon->get_id(), $billing_email, $order->get_id());
+                    $existing_order_ids = get_post_meta( $coupon->get_id(), $billing_email);
+
+                    if(empty($existing_order_ids) || !in_array($order->get_id(), $existing_order_ids)){
+                        add_post_meta($coupon->get_id(), $billing_email, $order->get_id());
+                    }
                 }
             }
         }

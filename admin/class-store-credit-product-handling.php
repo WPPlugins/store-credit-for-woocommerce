@@ -196,7 +196,7 @@ class Pi_store_credit_product_type_handler{
                 $return = false;
             }
 
-            if(!empty($max_amount) && $amount < $max_amount){
+            if(!empty($max_amount) && $amount > $max_amount){
                 wc_add_notice( sprintf(__('Coupon amount should be less then or equal to %s', 'store-credit-for-woocommerce'), wc_price($max_amount)), 'error' );
                 $return = false;
             }
@@ -286,6 +286,8 @@ class Pi_store_credit_product_type_handler{
     function add_order_item_meta($item_id, $item, $order_id){
         if(is_a($item, 'WC_Order_Item_Product')){
             $product = $item->get_product();
+
+            if(!is_object($product)) return;
 
             if($product->is_type( 'pi_store_credit_range' ) || $product->is_type('pi_store_credit_option')){
                 $amount = isset($item->legacy_values['store_credit_amount']) ? $item->legacy_values['store_credit_amount'] : '';

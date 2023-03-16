@@ -94,6 +94,12 @@ Yes you can do that with this gift card WooCommerce free plugin
 You can create a product of type Custom amount store credit or Predefined store credit and then customer can purchase this from your store like any normal product
 
 == Changelog ==
+= 1.0.19 =
+* Max amount bug fixed
+
+= 1.0.17 =
+* Store credit are returned back once order is Canceled, Refunded or Trashed
+* Store credit page in My account section giving 404 error bug fixed
 
 = 1.0.14 =
 * Small content change
