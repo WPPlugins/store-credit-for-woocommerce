@@ -41,6 +41,11 @@ class pi_store_credit_admin_menu{
 
 		wp_enqueue_style( $this->plugin_name."_bootstrap", plugin_dir_url( __FILE__ ) . 'css/bootstrap.css', array(), $this->version, 'all' );
 
+        wp_enqueue_script( $this->plugin_name.'-data-table-core', plugin_dir_url( __FILE__ ) . 'js/datatables.min.js', array( 'jquery' ), $this->version, false );
+
+        wp_enqueue_script( $this->plugin_name.'-table-script', plugin_dir_url( __FILE__ ) . 'js/table-script.js', array( 'jquery', $this->plugin_name.'-data-table-core' ), $this->version, false );
+
+		wp_enqueue_style( $this->plugin_name.'-data-table-core', plugin_dir_url( __FILE__ ) . 'css/datatables.min.css', array(), $this->version, 'all' );
     }
 
     function menu_option_page(){

@@ -3,7 +3,7 @@ Contributors: rajeshsingh520
 Donate link: https://piwebsolution.com
 Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gift cards
 Requires at least: 3.0.1
-Tested up to: 6.1.1
+Tested up to: 6.4.3
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -94,12 +94,36 @@ Yes you can do that with this gift card WooCommerce free plugin
 You can create a product of type Custom amount store credit or Predefined store credit and then customer can purchase this from your store like any normal product
 
 == Changelog ==
-= 1.0.19 =
-* Max amount bug fixed
 
-= 1.0.17 =
-* Store credit are returned back once order is Canceled, Refunded or Trashed
-* Store credit page in My account section giving 404 error bug fixed
+= 1.0.49.9 =
+* Wrong amount when applying coupon from backend fixed
 
-= 1.0.14 =
-* Small content change
+= 1.0.49.7 =
+* Store credit applied in failed order will not be credited back to the store credit
+
+= 1.0.49.6 =
+* Fixed the issue with the store credit coupon not working when applied from the backend
+
+= 1.0.49.4 =
+* filter pisol_scfw_force_registered_email_id to force registered email id instead of the billing email id
+
+= 1.0.49.3 =
+* email case sensitive issue fixed
+
+= 1.0.49.2 =
+* Option to allow custom field in the report section
+
+= 1.0.47 =
+* Some new columns added in the report section
+
+= 1.0.46 =
+* Report section added in admin panel
+
+= 1.0.44 =
+* Tested for WP 6.4.2
+
+= 1.0.43 =
+* Tested for WC 8.3.0
+
+= 1.0.42 =
+* Tested for WC 8.2.2

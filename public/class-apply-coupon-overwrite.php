@@ -66,7 +66,7 @@ class Pi_store_credit_apply_coupon_overwrite{
 
         if(function_exists('WC') && isset(WC()->session) && is_object(WC()->session)){
             $session_email = WC()->session->get('billing_email', '');
-            return $session_email;
+            return strtolower($session_email);
         }
 
         return null;    

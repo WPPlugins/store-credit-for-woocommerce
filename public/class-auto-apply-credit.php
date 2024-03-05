@@ -48,6 +48,8 @@ class pi_store_credit_auto_apply{
         
         if(empty($email_id)) return null;
 
+        $email_id = strtolower($email_id);
+
         $all_coupons = pi_store_credit_my_account::getStoreCreditCoupons( $email_id );
 
         return $all_coupons;
@@ -58,10 +60,10 @@ class pi_store_credit_auto_apply{
         $session_email = WC()->session->get('billing_email', '');
 
         if(!empty($session_email)){
-            return $session_email;
+            return strtolower($session_email);
         }elseif(!empty($current_user->user_email)){
             WC()->session->set('billing_email', $current_user->user_email);
-            return $current_user->user_email; 
+            return strtolower($current_user->user_email); 
         } 
 
         return null;

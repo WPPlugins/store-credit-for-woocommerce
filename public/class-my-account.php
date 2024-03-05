@@ -47,6 +47,7 @@ class pi_store_credit_my_account{
     }    
 
     static function getStoreCreditCoupons( $email_id ){
+        $email_id = strtolower($email_id);
         $results = get_posts([
             'numberposts' => -1, 
             'post_type' => 'shop_coupon',

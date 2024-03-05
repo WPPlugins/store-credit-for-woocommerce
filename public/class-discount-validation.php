@@ -44,6 +44,10 @@ class Pi_store_credit_discount_validation{
 
         $coupon_email_id = get_post_meta($coupon->get_id(), 'customer_email', true);
 
+        if(is_array($coupon_email_id)){
+            $coupon_email_id = array_map('strtolower', $coupon_email_id);
+        }
+
         if(empty( $coupon_email_id ) || !in_array( $billing_email_id, $coupon_email_id)){
             throw new Exception( sprintf(__('Email id %s is not associated with this coupon','store-credit-for-woocommerce'), $billing_email_id).$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
         }
@@ -55,7 +59,13 @@ class Pi_store_credit_discount_validation{
         if ( $object instanceof WC_Order ) {
             $billing_email_id = $object->get_billing_email();
         } elseif(isset($_POST['billing_email'])) {
-            $billing_email_id = sanitize_text_field($_POST['billing_email']);
+            $current_user = wp_get_current_user();
+            if(!empty($current_user->user_email) && apply_filters('pisol_scfw_force_registered_email_id', false)){
+                $billing_email_id = $current_user->user_email;
+            }else{
+                $billing_email_id = sanitize_text_field($_POST['billing_email']);
+            }
+
             if(!empty($billing_email_id) && function_exists('WC') && is_object(WC()->session)){
                 WC()->session->set('billing_email', $billing_email_id);
             }
@@ -63,7 +73,7 @@ class Pi_store_credit_discount_validation{
             $billing_email_id = WC()->session->get('billing_email', '');
         }
 
-        return $billing_email_id;
+        return strtolower($billing_email_id);
     }
 
 }

@@ -14,6 +14,7 @@ require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/plugins.php';
 require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/reminder-email.php';
 
 require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-store-credit-product-handling.php';
+require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/report.php';	
 
 /**
  * As it has extended the WC_Product_Simple class 
