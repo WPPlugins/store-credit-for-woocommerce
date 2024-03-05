@@ -163,7 +163,18 @@ class Pi_store_credit_discount{
 
             foreach ( $coupons as $item_id => $item ) :
                 $stored_coupon_data = $item->get_meta('coupon_data');
-                if($stored_coupon_data['id'] == $coupon_id){
+                
+                if(!isset($stored_coupon_data['id'])){
+                    $code = $item->get_code();
+                    $applied_coupon_id = wc_get_coupon_id_by_code($code);
+
+                    if(empty($applied_coupon_id)) continue;
+
+                }else{
+                    $applied_coupon_id = $stored_coupon_data['id'];
+                }
+
+                if($applied_coupon_id == $coupon_id){
                     $discount_given = $item->get_discount();
                     $total_discount += $discount_given;
                 }
