@@ -4,7 +4,7 @@ Donate link: https://piwebsolution.com
 Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gift cards
 Requires at least: 3.0.1
 Tested up to: 6.4.3
-Stable tag: 1.0.49.10
+Stable tag: 1.0.49.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ Yes you can do that with this gift card WooCommerce free plugin
 You can create a product of type Custom amount store credit or Predefined store credit and then customer can purchase this from your store like any normal product
 
 == Changelog ==
+
+= 1.0.49.11 =
+* Store credit will be applied at the end that is after applying all other discount coupons
 
 = 1.0.49.10 =
 * extra method added to read applied coupon id

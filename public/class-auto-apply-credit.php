@@ -20,6 +20,8 @@ class pi_store_credit_auto_apply{
 
     function __construct(){
         add_action('woocommerce_after_calculate_totals', [$this, 'autoApplyStoreCredit'], 1000);
+
+        add_filter('woocommerce_coupon_sort', [$this, 'make_store_credit_last'], 10, 2);
     }
 
     function autoApplyStoreCredit(){
@@ -153,6 +155,17 @@ class pi_store_credit_auto_apply{
         if(empty( $removed )) return false;
 
         return true;
+    }
+
+    /**
+     * if user has store credit (since this is like there own money), and they have some discount coupon, in normal case store credit is always applied first so the customer looses money as they have to pay from there own pocket and discount coupon is applied afterwords which is not good. so we changed the sequence of the store credit to apply at the end so that customer can use there discount coupon.
+     */
+    static function make_store_credit_last($sort, $coupon){
+        if( Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ){
+            return 9999;
+        }
+        return $sort;
+    
     }
 }
 
