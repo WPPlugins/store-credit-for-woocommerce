@@ -52,7 +52,7 @@ class Pi_store_credit_coupon{
     function storeCreditDetailsPanel( $id, $coupon ){
         $allowed_emails = get_post_meta( $id, 'customer_email', true );
         $usage_data = $this->couponUsageDetail( $coupon );
-        $coupon_amt = $coupon->get_amount();
+        $coupon_amt = get_post_meta($coupon->get_id(), 'coupon_amount', true);
         $send_emails = add_query_arg(['action' => "pi_send_store_credit_emails", 'id' => $id, '_wpnonce' => wp_create_nonce('send-email')], admin_url('admin-ajax.php'));
         ?>
         <div id="store_credit_coupon_data" class="panel woocommerce_options_panel">

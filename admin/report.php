@@ -91,7 +91,7 @@ class pi_store_credit_report{
 
         if(!empty($emails)){
             foreach($emails as $email){
-                    $total_credit = $coupon->get_amount();
+                    $total_credit = get_post_meta($coupon->get_id(), 'coupon_amount', true);
                     $credit_available = Pi_store_credit_discount::getUserAvailableDiscountAmount($coupon, $email);
                     $credit_spend = $total_credit - $credit_available;
                     $orders = Pi_store_credit_discount::get_orders( $coupon->get_id(), $email );

@@ -45,7 +45,7 @@ class pi_store_credit_reminder_email_scheduler{
         $gap_between_email = apply_filters('pi_store_credit_expiry_reminder_email_gap', 100);
 
         $get_coupons_to_expire = $this->getCouponsToExpireIn( $date );
-
+        //error_log('Coupons to expire: '.print_r($get_coupons_to_expire, true));
         $count = $gap_between_email;
         foreach( $get_coupons_to_expire as $coupon_id ){
             $this->expiryReminderEmailScheduler( $coupon_id, $count );
@@ -79,6 +79,7 @@ class pi_store_credit_reminder_email_scheduler{
         $current_date = current_time('Y-m-d');
 
         $reminder_date = date('Y-m-d', strtotime("+ $expiring_after_days days", strtotime($current_date)));
+        //error_log('Reminder date: '.$reminder_date);
         $date_obj = new WC_DateTime( $reminder_date );
         return $date_obj->getTimestamp();
     }

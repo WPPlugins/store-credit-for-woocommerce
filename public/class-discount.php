@@ -17,11 +17,65 @@ class Pi_store_credit_discount{
 	}
 
     protected function __construct( ){
-        add_filter('woocommerce_coupon_get_discount_amount', [ __CLASS__,'discountAmount' ], 10, 5 );
+        //add_filter('woocommerce_coupon_get_discount_amount', [ __CLASS__,'discountAmount' ], 10, 5 );
+        add_filter('woocommerce_coupon_get_amount', [ __CLASS__,'getAmount' ], 10, 2 );
+
+        add_filter('woocommerce_coupon_get_discount_type', [ __CLASS__,'couponDiscountType' ], 10, 2 );
 
         add_filter( 'woocommerce_cart_coupon_types', [ __CLASS__, 'cartSupportDiscountType'], 10);
     }
 
+    static function couponDiscountType( $discount_type, $coupon ){
+        if( !self::isCreditCoupon( $coupon->get_id() ) ) return $discount_type;
+
+        if(function_exists('get_current_screen')){
+            $current_screen = get_current_screen();
+            if( !empty($current_screen) && is_object($current_screen) &&  in_array($current_screen->id, ['edit-shop_coupon', 'shop_coupon']) ){
+                return $discount_type;
+            }
+        }
+
+        return 'fixed_cart';
+    }
+
+    static function getAmount( $amt, $coupon ){
+        if( !self::isCreditCoupon( $coupon->get_id() ) ) return $amt;
+
+        if(function_exists('get_current_screen')){
+            $current_screen = get_current_screen();
+            if( !empty($current_screen) && is_object($current_screen) &&  in_array($current_screen->id, ['edit-shop_coupon', 'shop_coupon']) ){
+                return $amt;
+            }
+        }
+
+        if(isset($_POST['action']) && $_POST['action'] == 'woocommerce_add_coupon_discount'){
+            $order_id = isset($_POST['order_id']) ? $_POST['order_id'] : '';
+            $order = wc_get_order($order_id);
+
+            if(!is_object($order)) return 0;
+
+            $email = $order->get_billing_email();
+            $cart_subtotal = $order->get_subtotal(); 
+
+            $total_amount_available = self::getUserAvailableDiscountAmount( $coupon, $email, $order_id );
+
+            $amount_that_can_be_used = self::amountThatCanBeUsedInOneOrder( $coupon, $total_amount_available,  $cart_subtotal);
+
+            return $amount_that_can_be_used;
+        }
+
+        if(!function_exists('WC') || !is_object(WC()->cart)) return 0;
+
+        $cart_subtotal = WC()->cart->subtotal;
+        $total_amount_available = self::getUserAvailableDiscountAmount( $coupon, '' );
+        $amount_that_can_be_used = self::amountThatCanBeUsedInOneOrder( $coupon, $total_amount_available,  $cart_subtotal);
+
+        return $amount_that_can_be_used;
+    }
+
+    /**
+     * old implementation to be deleted
+     */
     static function discountAmount($discount, $discounting_amount, $cart_item, $single, $coupon ){
 
         if( ! self::isCreditCoupon( $coupon->get_id() ) ) return $discount;
@@ -29,7 +83,6 @@ class Pi_store_credit_discount{
         /**
          * This part is form WooCommerce \includes\class-wc-coupon.php fixed_cart discount type
          */
-
         if(is_array($cart_item)){
             $cart_item_qty = is_null( $cart_item ) ? 1 : $cart_item['quantity'];
 
@@ -86,9 +139,9 @@ class Pi_store_credit_discount{
             $email_id = self::getEmailId( $coupon );
         }
 
-        $email_id = strtolower($email_id);
-
         if(empty($email_id)) return 0;
+
+        $email_id = strtolower($email_id);
 
         $orders = get_post_meta($coupon->get_id(), $email_id);
         //error_log(print_r($orders, true));
@@ -102,7 +155,12 @@ class Pi_store_credit_discount{
             $orders = array_diff($orders, [$excluded_order_id]);
         }
 
-        $amount = $coupon->get_amount();
+        /**
+         * cant use get_amount function as it will lead to infinite loop
+         */
+        //$amount = $coupon->get_amount(); 
+
+        $amount = get_post_meta($coupon->get_id(), 'coupon_amount', true);
         
         if(empty( $orders )) return $amount;
 

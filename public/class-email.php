@@ -36,7 +36,7 @@ class pi_store_credit_email{
         $coupon = new WC_Coupon( $this->coupon_id );
         if( ! $coupon ) return false;
 
-        $coupons_data['amount'] = wc_price( $coupon->get_amount() );
+        $coupons_data['amount'] = wc_price( get_post_meta($coupon->get_id(), 'coupon_amount', true) );
         $coupons_data['code'] = $coupon->get_code();
         $coupons_data['expiry_date'] = $this->getExpiryDate( $coupon->get_date_expires());
         $coupons_data['description'] = $coupon->get_description();

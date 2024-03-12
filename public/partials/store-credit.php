@@ -12,7 +12,7 @@
             <?php if(!empty($coupons)) { ?>
             <?php foreach($coupons as $coupon_id): 
                 $coupon = new WC_coupon( $coupon_id );
-                $amount = $coupon->get_amount();
+                $amount = get_post_meta($coupon->get_id(), 'coupon_amount', true);
                 $code = $coupon->get_code();
                 $available = Pi_store_credit_discount::getUserAvailableDiscountAmount($coupon, $email_id);
                 $expiry_date = $this->getExpiryDate( $coupon->get_date_expires() );
@@ -27,7 +27,7 @@
                     <?php endif; ?>
                 </td>
                 <td class="woocommerce-orders-table__cell woocommerce-orders-table__cell-order-number" data-title="<?php _e('Credit given','store-credit-for-woocommerce'); ?>">
-                    <?php echo wc_price($coupon->get_amount()); ?>
+                    <?php echo wc_price(get_post_meta($coupon->get_id(), 'coupon_amount', true)); ?>
                 </td>
                 <td class="woocommerce-orders-table__cell woocommerce-orders-table__cell-order-number"  data-title="<?php _e('Credit remaining','store-credit-for-woocommerce'); ?>">
                     <?php echo wc_price($available); ?>
