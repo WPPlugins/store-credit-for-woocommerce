@@ -53,7 +53,9 @@ class pi_store_credit_report{
     }
 
     function tab_content(){
-       $all_coupons_ids = $this->get_all_store_credit();
+       $page = isset($_GET['page_no']) ? absint($_GET['page_no']) : 1;
+       $per_page = abs(apply_filters('psiol_scfw_report_per_page', 50)); 
+       $all_coupons_ids = $this->get_all_store_credit($page, $per_page);
        echo '<table class="table table-striped mt-3" id="pisol-credit-report">';
        echo $this->table_heading();
        echo '<tbody  class="text-center">';
@@ -63,18 +65,35 @@ class pi_store_credit_report{
         }
        echo '</tbody>';
        echo '</table>';
+       echo '<nav aria-label="Page navigation example">';
+       echo '<ul class="pagination">';
+        if ($page > 1) {
+            $previous = admin_url('admin.php?page=pisol-store-credit-setting&tab=report&page_no='.($page - 1));
+            echo '<li class="page-item"><a  class="page-link" href="'.$previous.'">Previous</a></li>';
+        }
+
+        if (count($all_coupons_ids) != 0) {
+            $next = admin_url('admin.php?page=pisol-store-credit-setting&tab=report&page_no='.($page + 1));
+            echo '<li class="page-item"><a  class="page-link"  href="'.$next.'">Next</a></li>';
+        }
+        echo '</ul>';
+        echo '</nav>';
     }
 
-    function get_all_store_credit(){
+    function get_all_store_credit($page = 1, $per_page = 10){
         $args = array(
             'post_type'      => 'shop_coupon', 
             'posts_per_page' => -1, 
+            'posts_per_page' => $per_page, 
+            'paged'          => $page,
             'fields'         => 'ids',
             'meta_query'     => array(
                 array(
                     'key'   => 'discount_type', 
                     'value' => 'pi_store_credit'
                 ),
+            'orderby'        => 'ID',
+            'order'          => 'DESC'
             ),
         );
         $coupons = get_posts($args);
