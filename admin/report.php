@@ -56,6 +56,41 @@ class pi_store_credit_report{
        $page = isset($_GET['page_no']) ? absint($_GET['page_no']) : 1;
        $per_page = abs(apply_filters('psiol_scfw_report_per_page', 50)); 
        $all_coupons_ids = $this->get_all_store_credit($page, $per_page);
+       echo '<div class="col-12">';
+       echo '<form method="get" action="'.admin_url('admin.php').'">';
+       echo '<input type="hidden" name="page" value="pisol-store-credit-setting">';
+         echo '<input type="hidden" name="tab" value="report">';
+        echo '<div class="row mt-3">';
+            echo '<div class="col-md-3">';
+                echo '<div class="form-group">';
+                    echo '<label for="filter_by">'.__('Filter By','store-credit-for-woocommerce').'</label>';
+                    echo '<select name="filter_by" id="filter_by" class="form-control">';
+                        echo '<option value="creation-date" '.selected('creation-date', isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date', false).'>'.__('Creation Date','store-credit-for-woocommerce').'</option>';
+                        echo '<option value="expiry-date" '.selected('expiry-date', isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date', false).'>'.__('Expiry Date','store-credit-for-woocommerce').'</option>';
+                    echo '</select>';
+                echo '</div>';
+            echo '</div>';
+            echo '<div class="col-md-3">';
+                echo '<div class="form-group">';
+                    echo '<label for="start_date">'.__('Start Date','store-credit-for-woocommerce').'</label>';
+                    echo '<input type="date" name="start_date" id="start_date" class="form-control" value="'.(isset($_GET['start_date']) ? sanitize_text_field($_GET['start_date']) : '').'">';
+                echo '</div>';
+            echo '</div>';
+            echo '<div class="col-md-3">';
+                echo '<div class="form-group">';
+                    echo '<label for="end_date">'.__('End Date','store-credit-for-woocommerce').'</label>';
+                    echo '<input type="date" name="end_date" id="end_date" class="form-control" value="'.(isset($_GET['end_date']) ? sanitize_text_field($_GET['end_date']) : '').'">';
+                echo '</div>';
+            echo '</div>';
+            echo '<div class="col-md-3">';
+                echo '<div class="form-group">';
+                    echo '<label for="submit">&nbsp;</label>';
+                    echo '<input type="submit" name="submit" id="submit" class="btn btn-primary form-control" value="'.__('Filter','store-credit-for-woocommerce').'">';
+                echo '</div>';
+            echo '</div>';
+        echo '</div>';
+       echo '</form>';
+       echo '</div>';
        echo '<table class="table table-striped mt-3" id="pisol-credit-report">';
        echo $this->table_heading();
        echo '<tbody  class="text-center">';
@@ -69,11 +104,36 @@ class pi_store_credit_report{
        echo '<ul class="pagination">';
         if ($page > 1) {
             $previous = admin_url('admin.php?page=pisol-store-credit-setting&tab=report&page_no='.($page - 1));
+            if(isset($_GET['filter_by'])){
+                $previous = add_query_arg(['filter_by' => $_GET['filter_by']], $previous);
+            }
+
+            if(isset($_GET['start_date'])){
+                $previous = add_query_arg(['start_date' => $_GET['start_date']], $previous);
+            }
+
+            if(isset($_GET['end_date'])){
+                $previous = add_query_arg(['end_date' => $_GET['end_date']], $previous);
+            }
+
             echo '<li class="page-item"><a  class="page-link" href="'.$previous.'">Previous</a></li>';
         }
 
         if (count($all_coupons_ids) != 0) {
             $next = admin_url('admin.php?page=pisol-store-credit-setting&tab=report&page_no='.($page + 1));
+
+            if(isset($_GET['filter_by'])){
+                $next = add_query_arg(['filter_by' => $_GET['filter_by']], $next);
+            }
+
+            if(isset($_GET['start_date'])){
+                $next = add_query_arg(['start_date' => $_GET['start_date']], $next);
+            }
+
+            if(isset($_GET['end_date'])){
+                $next = add_query_arg(['end_date' => $_GET['end_date']], $next);
+            }
+
             echo '<li class="page-item"><a  class="page-link"  href="'.$next.'">Next</a></li>';
         }
         echo '</ul>';
@@ -81,6 +141,8 @@ class pi_store_credit_report{
     }
 
     function get_all_store_credit($page = 1, $per_page = 10){
+        
+
         $args = array(
             'post_type'      => 'shop_coupon', 
             'posts_per_page' => -1, 
@@ -88,14 +150,47 @@ class pi_store_credit_report{
             'paged'          => $page,
             'fields'         => 'ids',
             'meta_query'     => array(
+                'relation' => 'AND',
                 array(
                     'key'   => 'discount_type', 
                     'value' => 'pi_store_credit'
                 ),
+            ),
             'orderby'        => 'ID',
             'order'          => 'DESC'
-            ),
         );
+
+        $filter_by = isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date';
+
+        if(!empty($_GET['start_date']) && !empty($_GET['end_date'])){
+            $start_date = sanitize_text_field($_GET['start_date']);
+            $end_date = sanitize_text_field($_GET['end_date']);
+            //make sure date are in correct format
+            $start_date = date('Y-m-d', strtotime($start_date));
+            $end_date = date('Y-m-d', strtotime($end_date));
+
+            if($filter_by == 'creation-date'){
+                $args['date_query'] = [
+                    'after' => $start_date,
+                    'before' => $end_date,
+                    'inclusive' => true,
+                ];
+            }
+
+            if($filter_by == 'expiry-date'){
+                $start_date_timestamp = strtotime($start_date);
+                $end_date_timestamp = strtotime($end_date);
+                $args['meta_query'][] = [
+                    'key' => 'date_expires',
+                    'value' => array( $start_date_timestamp, $end_date_timestamp ),
+                    'compare' => 'BETWEEN',
+                    'type' => 'NUMERIC'
+                ];
+            }
+        }
+
+        
+
         $coupons = get_posts($args);
         return $coupons;
     }
