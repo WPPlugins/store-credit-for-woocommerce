@@ -61,7 +61,15 @@ class pi_store_credit_report{
        echo '<input type="hidden" name="page" value="pisol-store-credit-setting">';
          echo '<input type="hidden" name="tab" value="report">';
         echo '<div class="row mt-3">';
-            echo '<div class="col-md-3">';
+            echo '<div class="col-md-2">';
+            echo '<label for="coupon">'.__('Coupon','store-credit-for-woocommerce').'</label>';
+            echo '<input type="text" name="coupon" id="coupon" placeholder="Coupon" class="form-control" value="'.(isset($_GET['coupon']) ? sanitize_text_field($_GET['coupon']) : '').'">';
+            echo '</div>';
+            echo '<div class="col-md-2">';
+            echo '<label for="email_id">'.__('Email id','store-credit-for-woocommerce').'</label>';
+            echo '<input type="text" name="email_id" id="email_id" placeholder="Email id" class="form-control" value="'.(isset($_GET['email_id']) ? sanitize_text_field($_GET['email_id']) : '').'">';
+            echo '</div>';
+            echo '<div class="col-md-2">';
                 echo '<div class="form-group">';
                     echo '<label for="filter_by">'.__('Filter By','store-credit-for-woocommerce').'</label>';
                     echo '<select name="filter_by" id="filter_by" class="form-control">';
@@ -70,19 +78,19 @@ class pi_store_credit_report{
                     echo '</select>';
                 echo '</div>';
             echo '</div>';
-            echo '<div class="col-md-3">';
+            echo '<div class="col-md-2">';
                 echo '<div class="form-group">';
                     echo '<label for="start_date">'.__('Start Date','store-credit-for-woocommerce').'</label>';
                     echo '<input type="date" name="start_date" id="start_date" class="form-control" value="'.(isset($_GET['start_date']) ? sanitize_text_field($_GET['start_date']) : '').'">';
                 echo '</div>';
             echo '</div>';
-            echo '<div class="col-md-3">';
+            echo '<div class="col-md-2">';
                 echo '<div class="form-group">';
                     echo '<label for="end_date">'.__('End Date','store-credit-for-woocommerce').'</label>';
                     echo '<input type="date" name="end_date" id="end_date" class="form-control" value="'.(isset($_GET['end_date']) ? sanitize_text_field($_GET['end_date']) : '').'">';
                 echo '</div>';
             echo '</div>';
-            echo '<div class="col-md-3">';
+            echo '<div class="col-md-2">';
                 echo '<div class="form-group">';
                     echo '<label for="submit">&nbsp;</label>';
                     echo '<input type="submit" name="submit" id="submit" class="btn btn-primary form-control" value="'.__('Filter','store-credit-for-woocommerce').'">';
@@ -159,6 +167,20 @@ class pi_store_credit_report{
             'orderby'        => 'ID',
             'order'          => 'DESC'
         );
+
+        if(isset($_GET['coupon']) && !empty($_GET['coupon'])){
+            $coupon = sanitize_text_field($_GET['coupon']);
+            $args['s'] = $coupon;
+        }
+
+        if(isset($_GET['email_id']) && !empty($_GET['email_id'])){
+            $email_id = sanitize_text_field($_GET['email_id']);
+            $args['meta_query'][] = [
+                'key' => 'customer_email',
+                'value' => $email_id,
+                'compare' => 'LIKE'
+            ];
+        }
 
         $filter_by = isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date';
 
