@@ -32,6 +32,8 @@ class pi_store_credit_report{
 
         add_action($this->plugin_name.'_tab', array($this,'tab'),1);
 
+        add_action('wp_ajax_pi_download_report', array($this,'download_report'));
+
         $this->register_settings();
         
     }
@@ -55,7 +57,32 @@ class pi_store_credit_report{
     function tab_content(){
        $page = isset($_GET['page_no']) ? absint($_GET['page_no']) : 1;
        $per_page = abs(apply_filters('psiol_scfw_report_per_page', 50)); 
-       $all_coupons_ids = $this->get_all_store_credit($page, $per_page);
+       $coupon = '';
+       if(isset($_GET['coupon']) && !empty($_GET['coupon'])){
+           $coupon = sanitize_text_field($_GET['coupon']);
+       }
+
+       $email_id = '';
+       if(isset($_GET['email_id']) && !empty($_GET['email_id'])){
+          $email_id = sanitize_text_field($_GET['email_id']);
+       }   
+
+       $filter_by = isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date';
+
+        $start_date = '';
+        if(isset($_GET['start_date']) && !empty($_GET['start_date'])){
+            $start_date = sanitize_text_field($_GET['start_date']);
+        }
+
+        $end_date = '';
+
+        if(isset($_GET['end_date']) && !empty($_GET['end_date'])){
+            $end_date = sanitize_text_field($_GET['end_date']);
+        }
+
+
+       $all_coupons_ids = $this->get_all_store_credit($page, $per_page, $coupon, $email_id, $filter_by, $start_date, $end_date);
+
        echo '<div class="col-12">';
        echo '<form method="get" action="'.admin_url('admin.php').'">';
        echo '<input type="hidden" name="page" value="pisol-store-credit-setting">';
@@ -90,10 +117,16 @@ class pi_store_credit_report{
                     echo '<input type="date" name="end_date" id="end_date" class="form-control" value="'.(isset($_GET['end_date']) ? sanitize_text_field($_GET['end_date']) : '').'">';
                 echo '</div>';
             echo '</div>';
-            echo '<div class="col-md-2">';
+            echo '<div class="col-md-1">';
                 echo '<div class="form-group">';
                     echo '<label for="submit">&nbsp;</label>';
                     echo '<input type="submit" name="submit" id="submit" class="btn btn-primary form-control" value="'.__('Filter','store-credit-for-woocommerce').'">';
+                echo '</div>';
+            echo '</div>';
+            echo '<div class="col-md-1">';
+                echo '<div class="form-group">';
+                    echo '<label for="submit">&nbsp;</label>';
+                    echo '<a href="javascript:void(0);" class="btn btn-primary form-control" id="pi-download-report">'.__('Download','store-credit-for-woocommerce').'</a>';
                 echo '</div>';
             echo '</div>';
         echo '</div>';
@@ -112,6 +145,15 @@ class pi_store_credit_report{
        echo '<ul class="pagination">';
         if ($page > 1) {
             $previous = admin_url('admin.php?page=pisol-store-credit-setting&tab=report&page_no='.($page - 1));
+
+            if(isset($_GET['coupon'])){
+                $previous = add_query_arg(['coupon' => $_GET['coupon']], $previous);
+            }
+
+            if(isset($_GET['email_id'])){
+                $previous = add_query_arg(['email_id' => $_GET['email_id']], $previous);
+            }
+
             if(isset($_GET['filter_by'])){
                 $previous = add_query_arg(['filter_by' => $_GET['filter_by']], $previous);
             }
@@ -129,6 +171,14 @@ class pi_store_credit_report{
 
         if (count($all_coupons_ids) != 0) {
             $next = admin_url('admin.php?page=pisol-store-credit-setting&tab=report&page_no='.($page + 1));
+
+            if(isset($_GET['coupon'])){
+                $next = add_query_arg(['coupon' => $_GET['coupon']], $next);
+            }
+
+            if(isset($_GET['email_id'])){
+                $next = add_query_arg(['email_id' => $_GET['email_id']], $next);
+            }
 
             if(isset($_GET['filter_by'])){
                 $next = add_query_arg(['filter_by' => $_GET['filter_by']], $next);
@@ -148,7 +198,7 @@ class pi_store_credit_report{
         echo '</nav>';
     }
 
-    function get_all_store_credit($page = 1, $per_page = 10){
+    function get_all_store_credit($page = 1, $per_page = 10, $coupon ='', $email_id = '', $filter_by =  'creation-date', $start_date = '', $end_date = ''){
         
 
         $args = array(
@@ -168,13 +218,11 @@ class pi_store_credit_report{
             'order'          => 'DESC'
         );
 
-        if(isset($_GET['coupon']) && !empty($_GET['coupon'])){
-            $coupon = sanitize_text_field($_GET['coupon']);
+        if(!empty($coupon)){
             $args['s'] = $coupon;
         }
 
-        if(isset($_GET['email_id']) && !empty($_GET['email_id'])){
-            $email_id = sanitize_text_field($_GET['email_id']);
+        if(!empty($email_id)){
             $args['meta_query'][] = [
                 'key' => 'customer_email',
                 'value' => $email_id,
@@ -182,11 +230,7 @@ class pi_store_credit_report{
             ];
         }
 
-        $filter_by = isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date';
-
-        if(!empty($_GET['start_date']) && !empty($_GET['end_date'])){
-            $start_date = sanitize_text_field($_GET['start_date']);
-            $end_date = sanitize_text_field($_GET['end_date']);
+        if(!empty($start_date) && !empty($end_date)){
             //make sure date are in correct format
             $start_date = date('Y-m-d', strtotime($start_date));
             $end_date = date('Y-m-d', strtotime($end_date));
@@ -217,7 +261,7 @@ class pi_store_credit_report{
         return $coupons;
     }
 
-    function couponUsageDetail( $coupon ){
+    function couponUsageDetail( $coupon, $strip_tag = false ){
         
         $emails = Pi_store_credit_discount::getAllEmailId( $coupon->get_id() );
         
@@ -252,7 +296,7 @@ class pi_store_credit_report{
                         'total_credit' => $total_credit,
                         'credit_available' => $credit_available,
                         'credit_spend' => $credit_spend,
-                        'orders' => self::order_links($orders),
+                        'orders' => self::order_links($orders, $strip_tag),
                         'expiry_date' => $expiry_date,
                         'desc' => $coupon->get_description()
                     ], $coupon, $email);
@@ -262,10 +306,14 @@ class pi_store_credit_report{
         return $usage_data;
     }
 
-    static function order_links($orders){
+    static function order_links($orders, $strip_tag = false){
         $links = [];
         foreach($orders as $order){
-            $links[] = '<a href="'.admin_url('post.php?post='.$order.'&action=edit').'" target="_blank">#'.$order.'</a>';
+            if($strip_tag){
+                $links[] = '#'.$order;
+            }else{
+                $links[] = '<a href="'.admin_url('post.php?post='.$order.'&action=edit').'" target="_blank">#'.$order.'</a>';
+            }
         }
         return implode(', ',$links);
     }
@@ -314,6 +362,56 @@ class pi_store_credit_report{
             $body .= '</tr>';
         }
         return $body;
+    }
+
+    function download_report(){
+        if(!current_user_can( 'manage_options' )){
+            wp_send_json_error(array('message' => __('Invalid Request','store-credit-for-woocommerce')));
+        }
+
+       $coupon = '';
+       if(isset($_POST['coupon']) && !empty($_POST['coupon'])){
+           $coupon = sanitize_text_field($_POST['coupon']);
+       }
+
+       $email_id = '';
+       if(isset($_POST['email_id']) && !empty($_POST['email_id'])){
+          $email_id = sanitize_text_field($_POST['email_id']);
+       }   
+
+       $filter_by = isset($_POST['filter_by']) ? sanitize_text_field($_POST['filter_by']) : 'creation-date';
+
+        $start_date = '';
+        if(isset($_POST['start_date']) && !empty($_POST['start_date'])){
+            $start_date = sanitize_text_field($_POST['start_date']);
+        }
+
+        $end_date = '';
+
+        if(isset($_POST['end_date']) && !empty($_POST['end_date'])){
+            $end_date = sanitize_text_field($_POST['end_date']);
+        }
+         
+        $all_coupons_ids = $this->get_all_store_credit(1, $per_page = -1, $coupon, $email_id, $filter_by, $start_date, $end_date);
+        $columns = $this->table_columns();
+        $usage_data = [];
+        foreach($all_coupons_ids as $coupon_id){
+            $coupon = new WC_Coupon($coupon_id);
+            $usage_data = array_merge($usage_data, $this->couponUsageDetail($coupon, true));
+        }
+
+        $csv_content = implode(',', array_map([$this,'pi_wrap_with_quotes'], array_values($columns))) . "\n"; // Column headers
+
+        foreach ($usage_data as $data) {
+            $csv_content .= implode(',', array_map([$this,'pi_wrap_with_quotes'], array_values($data))) . "\n"; // Data rows
+        }
+        
+        wp_send_json_success($csv_content);
+    
+    }
+
+    function pi_wrap_with_quotes($value) {
+        return '"' . str_replace('"', '""', $value) . '"';
     }
 
 }
