@@ -397,7 +397,10 @@ class pi_store_credit_report{
         $usage_data = [];
         foreach($all_coupons_ids as $coupon_id){
             $coupon = new WC_Coupon($coupon_id);
-            $usage_data = array_merge($usage_data, $this->couponUsageDetail($coupon, true));
+            $all_internal_coupons = $this->couponUsageDetail($coupon, true);
+            if(!empty($all_internal_coupons) && is_array($all_internal_coupons)){
+                $usage_data = array_merge($usage_data, array_values($all_internal_coupons));
+            }
         }
 
         $csv_content = implode(',', array_map([$this,'pi_wrap_with_quotes'], array_values($columns))) . "\n"; // Column headers
