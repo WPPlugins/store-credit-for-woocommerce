@@ -33,7 +33,6 @@ class Store_Credit_For_Woocommerce_Activator {
 		/**
 		 * this is needed as we want to run flush end point so we dont get 404 error for store credit page in my account section
 		 */
-		delete_option('pi_store_credit_flush_endpoint');
 	}
 
 }

@@ -31,12 +31,6 @@ class pi_store_credit_my_account{
 
     function add_endpoint() {
         add_rewrite_endpoint( $this->endpoint, EP_PAGES );
-        if(empty( get_option('pi_store_credit_flush_endpoint', '') )){
-            if(function_exists('flush_rewrite_rules')){
-                flush_rewrite_rules();
-            }
-            update_option('pi_store_credit_flush_endpoint', 'yes');
-        }
     }
 
     function endpoint_content() {

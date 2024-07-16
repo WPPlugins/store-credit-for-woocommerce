@@ -162,7 +162,17 @@ class pi_store_credit_auto_apply{
      */
     static function make_store_credit_last($sort, $coupon){
         if( Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ){
-            return 9999;
+            /**
+             * coupon whose expiry is coming near will get applied first
+             */
+            $exp_date = $coupon->get_date_expires();
+            if(!empty($exp_date)){
+                $exp_timestamp = $exp_date->getTimestamp();
+                $sort_position = $exp_timestamp;
+            }else{
+                $sort_position = PHP_INT_MAX;
+            }
+            return $sort_position;
         }
         return $sort;
     
