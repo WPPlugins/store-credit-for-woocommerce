@@ -135,9 +135,15 @@ class pi_store_credit_report{
        echo '<table class="table table-striped mt-3" id="pisol-credit-report">';
        echo $this->table_heading();
        echo '<tbody  class="text-center">';
+       if(isset($_GET['email_id']) && !empty($_GET['email_id'])){
+            $match_email = sanitize_text_field( $_GET['email_id'] );
+       }else{
+            $match_email = '';
+       }
+
        foreach($all_coupons_ids as $coupon_id){
            $coupon = new WC_Coupon($coupon_id);
-           echo $this->table_row($coupon);
+           echo $this->table_row($coupon, $match_email);
         }
        echo '</tbody>';
        echo '</table>';
@@ -261,9 +267,15 @@ class pi_store_credit_report{
         return $coupons;
     }
 
-    function couponUsageDetail( $coupon, $strip_tag = false ){
+    function couponUsageDetail( $coupon, $strip_tag = false, $match_email = ''){
         
         $emails = Pi_store_credit_discount::getAllEmailId( $coupon->get_id() );
+
+        if(!empty($match_email)){
+            $emails = array_filter($emails, function($email) use ($match_email){
+                return strpos($email, $match_email) !== false;
+            });
+        }
         
         $usage_data = [];
 
@@ -345,10 +357,10 @@ class pi_store_credit_report{
         return $heading;
     }
 
-    function table_row($coupon){
+    function table_row($coupon, $match_email = ''){
         $columns = $this->table_columns();
         $body = '';
-        $usage_data = $this->couponUsageDetail($coupon);
+        $usage_data = $this->couponUsageDetail($coupon, false, $match_email);
         foreach($usage_data as $data){
             $body .= '<tr>';
             foreach($columns as $key => $column){
@@ -397,7 +409,7 @@ class pi_store_credit_report{
         $usage_data = [];
         foreach($all_coupons_ids as $coupon_id){
             $coupon = new WC_Coupon($coupon_id);
-            $all_internal_coupons = $this->couponUsageDetail($coupon, true);
+            $all_internal_coupons = $this->couponUsageDetail($coupon, true, $email_id);
             if(!empty($all_internal_coupons) && is_array($all_internal_coupons)){
                 $usage_data = array_merge($usage_data, array_values($all_internal_coupons));
             }
