@@ -40,3 +40,9 @@
     font-family: WooCommerce !important;
     content: '\e01e' !important;
 }
+
+a:disabled{
+    background-color: #ccc;
+    color: #000;
+    opacity: 0.5;
+}

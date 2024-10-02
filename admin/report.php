@@ -34,6 +34,8 @@ class pi_store_credit_report{
 
         add_action('wp_ajax_pi_download_report', array($this,'download_report'));
 
+        add_action('pi_delete_report_file_event', array($this,'pi_delete_report_file'), 10, 1);
+
         $this->register_settings();
         
     }
@@ -126,7 +128,7 @@ class pi_store_credit_report{
             echo '<div class="col-md-1">';
                 echo '<div class="form-group">';
                     echo '<label for="submit">&nbsp;</label>';
-                    echo '<a href="javascript:void(0);" class="btn btn-primary form-control" id="pi-download-report">'.__('Download','store-credit-for-woocommerce').'</a>';
+                    echo '<button  class="btn btn-primary form-control" id="pi-download-report">'.__('Download','store-credit-for-woocommerce').'</button>';
                 echo '</div>';
             echo '</div>';
         echo '</div>';
@@ -403,9 +405,24 @@ class pi_store_credit_report{
         if(isset($_POST['end_date']) && !empty($_POST['end_date'])){
             $end_date = sanitize_text_field($_POST['end_date']);
         }
+
+        $per_page = 1;
+
+        if(isset($_POST['pi_coupon_report_page']) && !empty($_POST['pi_coupon_report_page'])){
+            $page = absint($_POST['pi_coupon_report_page']);
+        }else{
+            $page = 1;
+        }
+
+        $count = $page * $per_page;     
          
-        $all_coupons_ids = $this->get_all_store_credit(1, $per_page = -1, $coupon, $email_id, $filter_by, $start_date, $end_date);
-        $columns = $this->table_columns();
+        $all_coupons_ids = $this->get_all_store_credit($page, $per_page, $coupon, $email_id, $filter_by, $start_date, $end_date);
+
+        $finished = false;
+        if(empty($all_coupons_ids)){
+            $finished = true;
+        }
+
         $usage_data = [];
         foreach($all_coupons_ids as $coupon_id){
             $coupon = new WC_Coupon($coupon_id);
@@ -415,18 +432,44 @@ class pi_store_credit_report{
             }
         }
 
-        $csv_content = implode(',', array_map([$this,'pi_wrap_with_quotes'], array_values($columns))) . "\n"; // Column headers
+        $file_name = isset($_POST['file_name']) && !empty($_POST['file_name']) ? sanitize_text_field($_POST['file_name']) : 'coupon-export-' . time() . '.csv';
 
-        foreach ($usage_data as $data) {
-            $csv_content .= implode(',', array_map([$this,'pi_wrap_with_quotes'], array_values($data))) . "\n"; // Data rows
+        $file_path = WP_CONTENT_DIR . '/uploads/'.$file_name;
+
+        if (!wp_next_scheduled('pi_delete_report_file_event', array($file_path))) {
+            wp_schedule_single_event(time() + 900, 'pi_delete_report_file_event', array($file_path));
         }
+
+        $file = fopen($file_path, $page === 1 ? 'w' : 'a');  // 'w' mode for first page, 'a' for appending later
+        if ($page === 1) {
+            $columns = $this->table_columns();
+            fputcsv($file, $columns); // Add headers only on the first page
+        }
+
+        foreach($usage_data as $data){
+            fputcsv($file, $data);
+        }
+
+        fclose($file);
         
-        wp_send_json_success($csv_content);
+        wp_send_json_success([
+            'next_page'    => $finished ? 0 : $page + 1, 
+            'complete' => $finished, 
+            'file_url' => home_url('/wp-content/uploads/'.$file_name),
+            'file_name' => $file_name,
+            'extracted' => $count
+        ]);
     
     }
 
     function pi_wrap_with_quotes($value) {
         return '"' . str_replace('"', '""', $value) . '"';
+    }
+
+    function pi_delete_report_file($file_path) {
+        if(file_exists($file_path)) {
+            unlink($file_path); // Delete the file
+        }
     }
 
 }
