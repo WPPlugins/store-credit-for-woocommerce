@@ -406,7 +406,7 @@ class pi_store_credit_report{
             $end_date = sanitize_text_field($_POST['end_date']);
         }
 
-        $per_page = 1;
+        $per_page = apply_filters('pi_store_credit_download_record_per_page', 200);
 
         if(isset($_POST['pi_coupon_report_page']) && !empty($_POST['pi_coupon_report_page'])){
             $page = absint($_POST['pi_coupon_report_page']);

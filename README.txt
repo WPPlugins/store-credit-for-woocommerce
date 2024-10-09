@@ -4,7 +4,7 @@ Donate link: https://piwebsolution.com
 Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gift cards
 Requires at least: 3.0.1
 Tested up to: 6.6.1
-Stable tag: 1.0.49.39
+Stable tag: 1.0.49.40
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,9 @@ You can create a product of type Custom amount store credit or Predefined store 
 No, Store credit will only be used to discount the product price, it cant be used for shipping charges or any other extra fees. Say product total is 100$ and shipping charge is $2 and cart processing fees is $1, and user applies a store credit with balance of $200 in that case store credit will clear the $100 of the product but the remaining $2+$1 that is $3 has to be paid by the customer store credit will not be utilized for that
 
 == Changelog ==
+
+= 1.0.49.40 =
+* filter function pi_store_credit_download_record_per_page added to change the number of records per page in the report section
 
 = 1.0.49.39 =
 * ajax file download so we can create the report file in multiple ajax call
