@@ -4,7 +4,7 @@ Donate link: https://piwebsolution.com
 Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gift cards
 Requires at least: 3.0.1
 Tested up to: 6.6.1
-Stable tag: 1.0.49.40
+Stable tag: 1.0.49.41
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
