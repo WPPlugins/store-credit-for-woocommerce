@@ -14,11 +14,11 @@ $amount = !empty($_REQUEST['amount']) ? $_REQUEST['amount'] : '';
 ?>
 <div class="store-credit-form-container" id="sc-price-container">
 		<div class="sc-form-field">
-			<label for="send_to"><?php _e('Coupon Amount', 'store-credit-for-woocommerce'); ?></label>
+			<label for="send_to"><?php esc_html_e('Coupon Amount', 'store-credit-for-woocommerce'); ?></label>
 			<?php
             echo '<select name="amount">';
             foreach($options as $option){
-                echo sprintf('<option value="%s" %s >%s</option>', $option, selected($amount, $option, false ), wc_price($option));
+                echo sprintf('<option value="%s" %s >%s</option>', esc_attr($option), selected($amount, $option, false ), wc_price($option));
             }
             echo '</select>';
             ?>

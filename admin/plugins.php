@@ -4,7 +4,7 @@ class pi_store_credit_other_plugins{
 
     public $plugin_name;
 
-    private $setting = array();
+    private $settings = array();
 
     private $active_tab;
 
@@ -13,6 +13,10 @@ class pi_store_credit_other_plugins{
     private $tab_name = "Related Plugins";
 
     private $setting_key = 'pi_store_credit_other_plugins';
+
+    private $tab;
+
+
 
 
     function __construct($plugin_name){
@@ -49,11 +53,11 @@ class pi_store_credit_other_plugins{
     function tab(){
         $this->tab_name = __("Related Plugins",'store-credit-for-woocommerce');
         ?>
-        <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab ); ?>">
-        <span class="dashicons dashicons-admin-plugins"></span> <?php echo  $this->tab_name; ?> 
+        <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url(admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab )); ?>">
+        <span class="dashicons dashicons-admin-plugins"></span> <?php echo  esc_html($this->tab_name); ?> 
         </a>
         <a class=" pi-side-menu bg-secondary" target="_blank" href="https://wordpress.org/support/plugin/store-credit-for-woocommerce/reviews/#bbp_topic_content">
-        <span class="dashicons dashicons-editor-help"></span> <?php _e("GIVE SUGGESTIONS",'store-credit-for-woocommerce'); ?>
+        <span class="dashicons dashicons-editor-help"></span> <?php esc_html_e("GIVE SUGGESTIONS",'store-credit-for-woocommerce'); ?>
         </a>
         <?php
     }
@@ -84,6 +88,7 @@ class pi_store_credit_other_plugins{
         add_thickbox();
         wp_enqueue_script('updates');
         echo '<div id="plugin-filter">';
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value already escaped earlier.
         echo $table->display();
         echo '</div>';
         

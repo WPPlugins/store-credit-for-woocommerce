@@ -1,6 +1,10 @@
 <?php
 
 class pi_store_credit_email{
+    public $coupon_id;
+    public $email_id;
+    public $coupon_data;
+    
     function __construct( $coupon_id, $email_id ){
         $this->coupon_id = $coupon_id;
         $this->email_id = $email_id;

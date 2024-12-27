@@ -4,6 +4,17 @@ v1.0.1
 */
 if(!class_exists('pisol_store_credit_review')){
 class pisol_store_credit_review{
+    
+    public $title;
+    public $slug;
+    public $activation_date;
+    public $saved_value;
+    public $review_url;
+    public $review_after;
+    public $buy_url;
+    public $price;
+    public $allowed_tags = array();
+
     function __construct($title, $slug ){
         if(function_exists('is_admin') && is_admin()){
         $this->title = $title;
@@ -47,14 +58,15 @@ class pisol_store_credit_review{
         $notice .= '<div style="display:flex;">';
         $notice .= '<img style="max-width:90px; height:auto;" src="'.plugin_dir_url( __FILE__ ).'review-icon.svg" alt="pi web solution">';
         $notice .= '<div style="margin-left:20px;">';
-        $notice .= '<p>'.__("Hi there, You've been using <strong>{$this->title}</strong> on your site for a few days - I hope it's been helpful. If you're enjoying my plugin, would you mind rating it 5-stars to help spread the word?").'</p>';
+        /* translators: 1: title */
+        $notice .= '<p>'.sprintf(__("Hi there, You've been using <strong>%s</strong> on your site for a few days - I hope it's been helpful. If you're enjoying my plugin, would you mind rating it 5-stars to help spread the word?",'store-credit-for-woocommerce'), $this->title).'</p>';
         $notice .= '<ul style="margin-top:15px; display: flex;
         grid-template-columns: 1fr 1fr 1fr;
         grid-column-gap: 20px;
         text-align: center;">';
-        $notice .= '<li><a val="later" class="pi-active-btn pisol-review-btn" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'later',  '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("Remind me later").'</a></li>';
-        $notice .= '<li><a  class="pi-active-btn pisol-review-btn" style="font-weight:bold;" val="given" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'now','_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'" target="_blank">'.__("Review Here").'</a></li>';
-		$notice .= '<li><a  class="pi-passive-btn pisol-review-btn" val="never" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'never', '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("I would not").'</a></li>';	        
+        $notice .= '<li><a val="later" class="pi-active-btn pisol-review-btn" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'later',  '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("Remind me later",'store-credit-for-woocommerce').'</a></li>';
+        $notice .= '<li><a  class="pi-active-btn pisol-review-btn" style="font-weight:bold;" val="given" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'now','_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'" target="_blank">'.__("Review Here",'store-credit-for-woocommerce').'</a></li>';
+		$notice .= '<li><a  class="pi-passive-btn pisol-review-btn" val="never" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'never', '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("I would not",'store-credit-for-woocommerce').'</a></li>';	        
         $notice .= '</ul>';
         $notice .= '</div>';
         $notice .= '</div>';
@@ -76,7 +88,7 @@ class pisol_store_credit_review{
             $preference = isset($_GET['preference']) ? $_GET['preference'] : 'later';
 
             if(!isset($_GET['_wpnonce']) || !wp_verify_nonce($nonce,"pi_save_review_preference_{$this->slug}")){
-                wp_die(__('Link has expired'), '', array('response' => 403));
+                wp_die(__('Link has expired','store-credit-for-woocommerce'), '', array('response' => 403));
             }
 
             $values['update_at'] = current_time('Y/m/d');

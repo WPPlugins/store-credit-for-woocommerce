@@ -8,6 +8,10 @@ class Pi_store_credit_product_type_handler{
 
     protected static $instance = null;
 
+    public $meta_labels;
+
+    public $message_size;
+
     public static function get_instance( ) {
 		if ( is_null( self::$instance ) ) {
 			self::$instance = new self();
@@ -192,11 +196,13 @@ class Pi_store_credit_product_type_handler{
             $max_amount = get_post_meta( $product_id, '_max_amount', true);
 
             if(!empty($min_amount) && $amount < $min_amount){
+                /* translators: 1: minimum amount */
                 wc_add_notice( sprintf(__('Coupon amount should be grater then or equal to %s', 'store-credit-for-woocommerce'), wc_price($min_amount)), 'error' );
                 $return = false;
             }
 
             if(!empty($max_amount) && $amount > $max_amount){
+                /* translators: 1: max amount */
                 wc_add_notice( sprintf(__('Coupon amount should be less then or equal to %s', 'store-credit-for-woocommerce'), wc_price($max_amount)), 'error' );
                 $return = false;
             }
@@ -221,6 +227,7 @@ class Pi_store_credit_product_type_handler{
         if(!empty($send_to)){
             foreach($send_to as $email){
                 if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+                    /* translators: 1: email id */
                     wc_add_notice( sprintf(__('Invalid email id %s', 'store-credit-for-woocommerce'), esc_html($email)), 'error' );
                     $return = false;
                 }
@@ -386,9 +393,12 @@ class Pi_store_credit_product_type_handler{
         $coupon->set_amount( $amount );
 
         if(!empty($from)){
-            $header = sprintf(__('You got a gift coupon of %s from %s', 'store-credit-for-woocommerce'), wc_price($amount), esc_html($from));
+            /* translators: 1: amount 2: from email */
+            $header = sprintf(__('You got a gift coupon of %1$s from %2$s', 'store-credit-for-woocommerce'), wc_price($amount), esc_html($from));
+            /* translators: 1: from email */
             $subject = sprintf(__('You got a gift coupon from %s', 'store-credit-for-woocommerce'), esc_html($from));
         }else{
+            /* translators: 1: amount 2: from email */
             $header = sprintf(__('You got a gift coupon of %s', 'store-credit-for-woocommerce'), wc_price($amount), esc_html($from));
             $subject = sprintf(__('You got a gift coupon', 'store-credit-for-woocommerce'));
         }
@@ -442,7 +452,7 @@ class Pi_store_credit_product_type_handler{
         $coupons = $item->get_meta('pi_sc_generated_coupons');
         if(!empty($coupons) && is_array($coupons)){
             echo '<div style="margin:7px 0px">';
-            echo '<label>'.__('Generated Coupons','store-credit-for-woocommerce').': </label>';
+            echo '<label>'.esc_html__('Generated Coupons','store-credit-for-woocommerce').': </label>';
             foreach($coupons as $email => $coupon_id){
                 $coupon = new WC_coupon($coupon_id);
 
@@ -450,7 +460,7 @@ class Pi_store_credit_product_type_handler{
 
                 $code = $coupon->get_code();
 
-                echo sprintf('<strong title="%s" style="padding:6px 10px; border:1px solid #ccc; font-size:15px; display:inline-block; margin-right:10px;">%s</strong>', $email, $code);
+                echo sprintf('<strong title="%s" style="padding:6px 10px; border:1px solid #ccc; font-size:15px; display:inline-block; margin-right:10px;">%s</strong>', esc_attr($email), esc_html($code));
             }
             echo '</div>';
         }

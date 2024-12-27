@@ -4,7 +4,7 @@ class pi_store_credit_settings{
 
     public $plugin_name;
 
-    private $setting = array();
+    private $settings = array();
 
     private $active_tab;
 
@@ -12,6 +12,9 @@ class pi_store_credit_settings{
 
     private $setting_key = 'pi_store_credit_main_setting';
 
+    private $tab_name;
+
+    public $tab;
 
     function __construct($plugin_name){
         $this->plugin_name = $plugin_name;
@@ -48,8 +51,8 @@ class pi_store_credit_settings{
 
     function tab(){
         ?>
-        <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab ); ?>">
-        <span class="dashicons dashicons-dashboard"></span> <?php echo $this->tab_name; ?> 
+        <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url(admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab )); ?>">
+        <span class="dashicons dashicons-dashboard"></span> <?php echo esc_html($this->tab_name); ?> 
         </a>
         <?php
     }
@@ -63,7 +66,7 @@ class pi_store_credit_settings{
                 new pisol_class_form_store_credit($setting, $this->setting_key);
             }
         ?>
-        <input type="submit" class="mt-3 btn btn-md btn-primary" value="<?php _e('Save Option','store-credit-for-woocommerce'); ?>" />
+        <input type="submit" class="mt-3 btn btn-md btn-primary" value="<?php esc_attr_e('Save Option','store-credit-for-woocommerce'); ?>" />
         </form>
        <?php
     }

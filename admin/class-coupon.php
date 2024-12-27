@@ -57,14 +57,14 @@ class Pi_store_credit_coupon{
         ?>
         <div id="store_credit_coupon_data" class="panel woocommerce_options_panel">
         <div style="margin:10px; text-align:right;">
-        <a class="button" id="send-store-credit-emails" href="javascript:void(0);" data-href="<?php echo $send_emails; ?>">Send store credit email to all</a>
+        <a class="button" id="send-store-credit-emails" href="javascript:void(0);" data-href="<?php echo esc_url($send_emails); ?>">Send store credit email to all</a>
         </div>    
         <table id="store_credit_detail_table">
                 <tr>
-                    <th><?php _e('State', 'store-credit-for-woocommerce'); ?></th>
-                    <th><?php _e('Email id', 'store-credit-for-woocommerce'); ?></th>
-                    <th><?php _e('Credit remaining', 'store-credit-for-woocommerce'); ?></th>
-                    <th><?php _e('Send email', 'store-credit-for-woocommerce'); ?></th>
+                    <th><?php esc_html_e('State', 'store-credit-for-woocommerce'); ?></th>
+                    <th><?php esc_html_e('Email id', 'store-credit-for-woocommerce'); ?></th>
+                    <th><?php esc_html_e('Credit remaining', 'store-credit-for-woocommerce'); ?></th>
+                    <th><?php esc_html_e('Send email', 'store-credit-for-woocommerce'); ?></th>
                 </tr>
                 <?php
                     if(!empty($usage_data) && is_array($usage_data)){
@@ -75,12 +75,12 @@ class Pi_store_credit_coupon{
                                 echo '<td>'.esc_html($state).'</td>';
                                 echo '<td>'.esc_html($email).'</td>';
                                 echo '<td>'.esc_html($data['credit_available']).'</td>';
-                                echo '<td>'.(in_array($email, $allowed_emails ) ? '<a class="button" id="send-store-credit-email" href="javascript:void(0);" data-href="'.$send_email.'">Send store credit email</a>' : '-').'</td>';
+                                echo '<td>'.(in_array($email, $allowed_emails ) ? '<a class="button" id="send-store-credit-email" href="javascript:void(0);" data-href="'.esc_url($send_email).'">Send store credit email</a>' : '-').'</td>';
                             echo '</tr>';
                         }
                     }else{
                 ?>
-                    <tr><td colspan="3"><?php _e('No data found', 'store-credit-for-woocommerce'); ?></td></tr>
+                    <tr><td colspan="3"><?php esc_html_e('No data found', 'store-credit-for-woocommerce'); ?></td></tr>
                 <?php } ?>
             </table>
         </div>
@@ -204,7 +204,7 @@ class Pi_store_credit_coupon{
         woocommerce_wp_text_input(
             array(
                 'id'          => 'restricted_credit_amount',
-                'label'       => __( 'Restricted amount', 'woocommerce' ),
+                'label'       => __( 'Restricted amount', 'store-credit-for-woocommerce' ),
                 'placeholder' => wc_format_localized_price( 0 ),
                 'value'       => get_post_meta($coupon_id, 'restricted_credit_amount', true),
                 'type' => 'number',

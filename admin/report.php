@@ -4,13 +4,17 @@ class pi_store_credit_report{
 
     public $plugin_name;
 
-    private $setting = array();
+    private $settings = array();
 
     private $active_tab;
 
     private $this_tab = 'report';
 
     private $setting_key = 'pi_store_credit_main_report';
+
+    private $tab_name;
+
+    private $tab;
 
 
     function __construct($plugin_name){
@@ -50,8 +54,8 @@ class pi_store_credit_report{
 
     function tab(){
         ?>
-        <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab ); ?>">
-        <span class="dashicons dashicons-filter"></span> <?php echo $this->tab_name; ?> 
+        <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab ) ); ?>">
+        <span class="dashicons dashicons-filter"></span> <?php echo esc_html($this->tab_name); ?> 
         </a>
         <?php
     }
@@ -86,55 +90,56 @@ class pi_store_credit_report{
        $all_coupons_ids = $this->get_all_store_credit($page, $per_page, $coupon, $email_id, $filter_by, $start_date, $end_date);
 
        echo '<div class="col-12">';
-       echo '<form method="get" action="'.admin_url('admin.php').'">';
+       echo '<form method="get" action="'.esc_url(admin_url('admin.php')).'">';
        echo '<input type="hidden" name="page" value="pisol-store-credit-setting">';
          echo '<input type="hidden" name="tab" value="report">';
         echo '<div class="row mt-3">';
             echo '<div class="col-md-2">';
-            echo '<label for="coupon">'.__('Coupon','store-credit-for-woocommerce').'</label>';
-            echo '<input type="text" name="coupon" id="coupon" placeholder="Coupon" class="form-control" value="'.(isset($_GET['coupon']) ? sanitize_text_field($_GET['coupon']) : '').'">';
+            echo '<label for="coupon">'.esc_html__('Coupon','store-credit-for-woocommerce').'</label>';
+            echo '<input type="text" name="coupon" id="coupon" placeholder="Coupon" class="form-control" value="'.esc_attr(isset($_GET['coupon']) ? sanitize_text_field($_GET['coupon']) : '').'">';
             echo '</div>';
             echo '<div class="col-md-2">';
-            echo '<label for="email_id">'.__('Email id','store-credit-for-woocommerce').'</label>';
-            echo '<input type="text" name="email_id" id="email_id" placeholder="Email id" class="form-control" value="'.(isset($_GET['email_id']) ? sanitize_text_field($_GET['email_id']) : '').'">';
+            echo '<label for="email_id">'.esc_html__('Email id','store-credit-for-woocommerce').'</label>';
+            echo '<input type="text" name="email_id" id="email_id" placeholder="Email id" class="form-control" value="'.esc_attr(isset($_GET['email_id']) ? sanitize_text_field($_GET['email_id']) : '').'">';
             echo '</div>';
             echo '<div class="col-md-2">';
                 echo '<div class="form-group">';
-                    echo '<label for="filter_by">'.__('Filter By','store-credit-for-woocommerce').'</label>';
+                    echo '<label for="filter_by">'.esc_html__('Filter By','store-credit-for-woocommerce').'</label>';
                     echo '<select name="filter_by" id="filter_by" class="form-control">';
-                        echo '<option value="creation-date" '.selected('creation-date', isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date', false).'>'.__('Creation Date','store-credit-for-woocommerce').'</option>';
-                        echo '<option value="expiry-date" '.selected('expiry-date', isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date', false).'>'.__('Expiry Date','store-credit-for-woocommerce').'</option>';
+                        echo '<option value="creation-date" '.selected('creation-date', isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date', false).'>'.esc_html__('Creation Date','store-credit-for-woocommerce').'</option>';
+                        echo '<option value="expiry-date" '.selected('expiry-date', isset($_GET['filter_by']) ? sanitize_text_field($_GET['filter_by']) : 'creation-date', false).'>'.esc_html__('Expiry Date','store-credit-for-woocommerce').'</option>';
                     echo '</select>';
                 echo '</div>';
             echo '</div>';
             echo '<div class="col-md-2">';
                 echo '<div class="form-group">';
-                    echo '<label for="start_date">'.__('Start Date','store-credit-for-woocommerce').'</label>';
-                    echo '<input type="date" name="start_date" id="start_date" class="form-control" value="'.(isset($_GET['start_date']) ? sanitize_text_field($_GET['start_date']) : '').'">';
+                    echo '<label for="start_date">'.esc_html__('Start Date','store-credit-for-woocommerce').'</label>';
+                    echo '<input type="date" name="start_date" id="start_date" class="form-control" value="'.esc_attr(isset($_GET['start_date']) ? sanitize_text_field($_GET['start_date']) : '').'">';
                 echo '</div>';
             echo '</div>';
             echo '<div class="col-md-2">';
                 echo '<div class="form-group">';
-                    echo '<label for="end_date">'.__('End Date','store-credit-for-woocommerce').'</label>';
-                    echo '<input type="date" name="end_date" id="end_date" class="form-control" value="'.(isset($_GET['end_date']) ? sanitize_text_field($_GET['end_date']) : '').'">';
+                    echo '<label for="end_date">'.esc_html__('End Date','store-credit-for-woocommerce').'</label>';
+                    echo '<input type="date" name="end_date" id="end_date" class="form-control" value="'.esc_attr(isset($_GET['end_date']) ? sanitize_text_field($_GET['end_date']) : '').'">';
                 echo '</div>';
             echo '</div>';
             echo '<div class="col-md-1">';
                 echo '<div class="form-group">';
                     echo '<label for="submit">&nbsp;</label>';
-                    echo '<input type="submit" name="submit" id="submit" class="btn btn-primary form-control" value="'.__('Filter','store-credit-for-woocommerce').'">';
+                    echo '<input type="submit" name="submit" id="submit" class="btn btn-primary form-control" value="'.esc_attr__('Filter','store-credit-for-woocommerce').'">';
                 echo '</div>';
             echo '</div>';
             echo '<div class="col-md-1">';
                 echo '<div class="form-group">';
                     echo '<label for="submit">&nbsp;</label>';
-                    echo '<button  class="btn btn-primary form-control" id="pi-download-report">'.__('Download','store-credit-for-woocommerce').'</button>';
+                    echo '<button  class="btn btn-primary form-control" id="pi-download-report">'.esc_html__('Download','store-credit-for-woocommerce').'</button>';
                 echo '</div>';
             echo '</div>';
         echo '</div>';
        echo '</form>';
        echo '</div>';
        echo '<table class="table table-striped mt-3" id="pisol-credit-report">';
+       // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value already escaped earlier.
        echo $this->table_heading();
        echo '<tbody  class="text-center">';
        if(isset($_GET['email_id']) && !empty($_GET['email_id'])){
@@ -145,6 +150,7 @@ class pi_store_credit_report{
 
        foreach($all_coupons_ids as $coupon_id){
            $coupon = new WC_Coupon($coupon_id);
+           // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value already escaped earlier.
            echo $this->table_row($coupon, $match_email);
         }
        echo '</tbody>';
@@ -174,7 +180,7 @@ class pi_store_credit_report{
                 $previous = add_query_arg(['end_date' => $_GET['end_date']], $previous);
             }
 
-            echo '<li class="page-item"><a  class="page-link" href="'.$previous.'">Previous</a></li>';
+            echo '<li class="page-item"><a  class="page-link" href="'.esc_url($previous).'">Previous</a></li>';
         }
 
         if (count($all_coupons_ids) != 0) {
@@ -200,7 +206,7 @@ class pi_store_credit_report{
                 $next = add_query_arg(['end_date' => $_GET['end_date']], $next);
             }
 
-            echo '<li class="page-item"><a  class="page-link"  href="'.$next.'">Next</a></li>';
+            echo '<li class="page-item"><a  class="page-link"  href="'.esc_url($next).'">Next</a></li>';
         }
         echo '</ul>';
         echo '</nav>';
@@ -352,7 +358,7 @@ class pi_store_credit_report{
         $heading = '<thead class="text-center">';
         $heading .= '<tr>';
         foreach($columns as $key => $column){
-            $heading .= '<th  class="'.esc_attr($key).'">'.$column.'</th>';
+            $heading .= '<th  class="'.esc_attr($key).'">'.esc_html($column).'</th>';
         }
         $heading .= '</tr>';
         $heading .= '</thead>';
@@ -367,10 +373,10 @@ class pi_store_credit_report{
             $body .= '<tr>';
             foreach($columns as $key => $column){
                 if($key == 'coupon_code'){
-                    $body .= '<td class="'.esc_attr($key).'"><a href="'.admin_url('post.php?post='.$coupon->get_id().'&action=edit').'" target="_blank">'.$data[$key].'</a></td>';
+                    $body .= '<td class="'.esc_attr($key).'"><a href="'.esc_url(admin_url('post.php?post='.$coupon->get_id().'&action=edit')).'" target="_blank">'.esc_html($data[$key]).'</a></td>';
                     continue;
                 }else{
-                    $body .= '<td class="'.esc_attr($key).'">'.$data[$key].'</td>';
+                    $body .= '<td class="'.esc_attr($key).'">'.esc_html($data[$key]).'</td>';
                 }
             }
             $body .= '</tr>';

@@ -54,6 +54,7 @@ class Pi_store_credit_discount_validation{
         }
 
         if(empty( $coupon_email_id ) || !in_array( $billing_email_id, $coupon_email_id)){
+            /* translators: 1: billing email */
             throw new Exception( sprintf(__('Email id %s is not associated with this coupon','store-credit-for-woocommerce'), $billing_email_id).$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
         }
     }
