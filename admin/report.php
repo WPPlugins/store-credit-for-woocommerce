@@ -376,7 +376,7 @@ class pi_store_credit_report{
                     $body .= '<td class="'.esc_attr($key).'"><a href="'.esc_url(admin_url('post.php?post='.$coupon->get_id().'&action=edit')).'" target="_blank">'.esc_html($data[$key]).'</a></td>';
                     continue;
                 }else{
-                    $body .= '<td class="'.esc_attr($key).'">'.esc_html($data[$key]).'</td>';
+                    $body .= '<td class="'.esc_attr($key).'">'.wp_kses_post($data[$key]).'</td>';
                 }
             }
             $body .= '</tr>';

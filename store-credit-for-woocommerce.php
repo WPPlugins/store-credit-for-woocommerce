@@ -9,7 +9,7 @@
  * that starts the plugin.
  *
  * @link              https://piwebsolution.com
- * @since             1.0.49.61
+ * @since             1.0.49.62
  * @package           Store_Credit_For_Woocommerce
  *
  * @wordpress-plugin
@@ -17,7 +17,7 @@
  * Requires Plugins:   woocommerce
  * Plugin URI:        https://piwebsolution.com/store-credit
  * Description:       Offer store credit 
- * Version:           1.0.49.61
+ * Version:           1.0.49.62
  * Author:            PI Websolution
  * Author URI:        https://piwebsolution.com
  * License:           GPL-2.0+
@@ -53,11 +53,20 @@ if( ! is_plugin_active( 'woocommerce/woocommerce.php') ){
 }
 
 /**
+ * Declare compatible with HPOS new order table 
+ */
+add_action( 'before_woocommerce_init', function() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+} );
+
+/**
  * Currently plugin version.
- * Start at version 1.0.49.61 and use SemVer - https://semver.org
+ * Start at version 1.0.49.62 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.49.61' );
+define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.49.62' );
 
 /**
  * The code that runs during plugin activation.
@@ -105,7 +114,7 @@ if(!function_exists('pisol_store_credit_plugin_link')){
  * then kicking off the plugin from this point in the file does
  * not affect the page life cycle.
  *
- * @since    1.0.49.61
+ * @since    1.0.49.62
  */
 function run_store_credit_for_woocommerce() {
 
