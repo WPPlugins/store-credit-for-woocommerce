@@ -4,8 +4,8 @@ Donate link: https://piwebsolution.com
 Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gift cards
 Requires at least: 3.0.1
 Tested up to: 6.8
-Stable tag: 1.0.49.69
 License: GPLv2 or later
+Stable tag: 1.0.49.72
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Offer store credit or gift cards to customer that they can use till there credit finishes
@@ -42,14 +42,14 @@ Personal coupons are a good way to hack through the mental resistance of your cl
 
 * Percent of order subtotal restriction: You can set a restriction that only 20% of the order subtotal can be paid by store credit and remaining amount has to be paid by the customer
 
-* Fixed Coste restriction: You can set a restriction that if you have given them a store credit of 100 $ then only 20 $ store credit can be used in single order 
+* Fixed Cost restriction: You can set a restriction that if you have given them a store credit of 100 $ then only 20 $ store credit can be used in single order 
 
 * Auto apply store credit if the user is logged in to his account and he has a store credit available 
 
 == Selling store credit on your website ==
 Gift cards are the perfect solution for both customers and businesses. Not only are they convenient for customers to purchase, but they also organically increase sales for the store. And now, with the WooCommerce Store credit plugin, it's never been easier to start selling gift cards on your WooCommerce store. In just a matter of minutes, you can have gift cards available for purchase on your website.
 
-* you can sell custom amount gift cart where customer will set the amount they want to buy.
+* you can sell custom amount gift card where customer will set the amount they want to buy.
 
 * you can predefine the amount of gift cards that user can buy
 
@@ -64,7 +64,7 @@ Gift cards are the perfect solution for both customers and businesses. Not only 
 Yes, you can send email from within coupon "credit usage" tab
 
 = Can I set a Expiry date for a store credit =
-Yes, you can set a expiry date the store credit should be used by that date after that date it cant be used
+Yes, you can set a expiry date the store credit should be used by that date after that date it can't be used
 
 = Where can customer see there store credit =
 In the My Account > Store credit section user can see there all the store credit coupon and remaining amount in those coupons
@@ -87,16 +87,23 @@ Yes, store credit will be auto applied if user is logged in to his account and h
 = Can I disable auto apply feature for store credit =
 Yes you can disable this feature 
 
-= Can I sell Gift cart using this WooCommerce Gift cart plugin =
+= Can I sell Gift card using this WooCommerce Gift card plugin =
 Yes you can do that with this gift card WooCommerce free plugin
 
-= How do I allow customer to purchase gift cart/Store credit from my site =
+= How do I allow customer to purchase gift card/Store credit from my site =
 You can create a product of type Custom amount store credit or Predefined store credit and then customer can purchase this from your store like any normal product
 
 = Can store credit be used shipping charge or for some extra fees applied in the cart =
-No, Store credit will only be used to discount the product price, it cant be used for shipping charges or any other extra fees. Say product total is 100$ and shipping charge is $2 and cart processing fees is $1, and user applies a store credit with balance of $200 in that case store credit will clear the $100 of the product but the remaining $2+$1 that is $3 has to be paid by the customer store credit will not be utilized for that
+No, Store credit will only be used to discount the product price, it can't be used for shipping charges or any other extra fees. Say product total is 100$ and shipping charge is $2 and cart processing fees is $1, and user applies a store credit with balance of $200 in that case store credit will clear the $100 of the product but the remaining $2+$1 that is $3 has to be paid by the customer store credit will not be utilized for that
 
 == Changelog ==
+
+= 1.0.49.71 =
+* Tested for WC 10.1.0
+
+= 1.0.49.70 =
+* Tested for WC 9.9.5
+* [bug fix] Store credit not applying as per the email id 
 
 = 1.0.49.69 =
 * Tested for WC 9.8.0

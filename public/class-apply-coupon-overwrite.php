@@ -4,6 +4,8 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
+use Automattic\WooCommerce\Utilities\ArrayUtil;
+
 class Pi_store_credit_apply_coupon_overwrite{
 
     protected static $instance = null;
@@ -75,6 +77,13 @@ class Pi_store_credit_apply_coupon_overwrite{
     public static function apply_coupon() {
 
 		check_ajax_referer( 'apply-coupon', 'security' );
+
+        $coupon_code   = ArrayUtil::get_value_or_default( $_POST, 'coupon_code' );
+		$billing_email = ArrayUtil::get_value_or_default( $_POST, 'billing_email' );
+
+        if ( is_string( $billing_email ) && is_email( $billing_email ) ) {
+			wc()->customer->set_billing_email( $billing_email );
+		}
 
 		if ( ! empty( $_POST['coupon_code'] ) ) {
             $id = wc_get_coupon_id_by_code( wp_unslash( sanitize_text_field( $_POST['coupon_code'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
