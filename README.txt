@@ -5,7 +5,7 @@ Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gi
 Requires at least: 3.0.1
 Tested up to: 6.8
 License: GPLv2 or later
-Stable tag: 1.0.49.72
+Stable tag: 1.0.49.73
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Offer store credit or gift cards to customer that they can use till there credit finishes
