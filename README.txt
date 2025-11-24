@@ -5,7 +5,7 @@ Tags: store credit, gift cards, gift certificates, gift vouchers, woocommerce gi
 Requires at least: 3.0.1
 Tested up to: 6.8
 License: GPLv2 or later
-Stable tag: 1.0.49.74
+Stable tag: 1.0.49.76
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Offer store credit or gift cards to customers that they can use until their credit is finished
@@ -97,6 +97,9 @@ You can create a product of type Custom Amount Store Credit or Predefined Store 
 No, store credit will only be used to discount the product price; it can't be used for shipping charges or any other extra fees. For example, if the product total is $100 and the shipping charge is $2 and the cart processing fee is $1, and the user applies a store credit with a balance of $200, in that case, store credit will clear the $100 of the product, but the remaining $2 + $1, that is $3, has to be paid by the customer. Store credit will not be utilized for that.
 
 == Changelog ==
+
+= 1.0.49.76 =
+* Translation file updated
 
 = 1.0.49.71 =
 * Tested for WC 10.1.0

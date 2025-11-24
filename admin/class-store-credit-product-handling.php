@@ -398,7 +398,7 @@ class Pi_store_credit_product_type_handler{
             /* translators: 1: from email */
             $subject = sprintf(__('You got a gift coupon from %s', 'store-credit-for-woocommerce'), esc_html($from));
         }else{
-            /* translators: 1: amount 2: from email */
+            /* translators: 1: amount */
             $header = sprintf(__('You got a gift coupon of %s', 'store-credit-for-woocommerce'), wc_price($amount), esc_html($from));
             $subject = sprintf(__('You got a gift coupon', 'store-credit-for-woocommerce'));
         }

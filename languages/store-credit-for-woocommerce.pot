@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Store credit for woocommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-01-19 07:07+0000\n"
+"POT-Creation-Date: 2025-11-23 02:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -36,23 +36,23 @@ msgstr ""
 msgid "Apply Store Credit"
 msgstr ""
 
-#: admin/setting.php:27
+#: admin/setting.php:30
 msgid "Auto apply store credit"
 msgstr ""
 
-#: admin/setting.php:27
+#: admin/setting.php:30
 msgid "Auto apply store credit with max balance"
 msgstr ""
 
-#: admin/setting.php:27
+#: admin/setting.php:30
 msgid "Auto apply the store credit for logged in customer"
 msgstr ""
 
-#: admin/setting.php:19
+#: admin/setting.php:22
 msgid "Basic setting"
 msgstr ""
 
-#: admin/basic.php:41 admin/reminder-email.php:47
+#: admin/basic.php:47 admin/reminder-email.php:51
 msgid "Bottom part description"
 msgstr ""
 
@@ -64,46 +64,64 @@ msgstr ""
 msgid "characters remaining"
 msgstr ""
 
+#: admin/report.php:98
+msgid "Coupon"
+msgstr ""
+
 #: admin/templates/single-product/add-to-cart/option.php:17
 #: admin/templates/single-product/add-to-cart/range.php:17
 msgid "Coupon Amount"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:186
+#: admin/class-store-credit-product-handling.php:190
 msgid "Coupon amount cant be empty or Zero"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:212
+#: admin/class-store-credit-product-handling.php:218
 msgid "Coupon amount must be positive number"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:217
+#: admin/class-store-credit-product-handling.php:223
 msgid "Coupon amount must be positive number grater then Zero"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:195
+#. 1: minimum amount
+#: admin/class-store-credit-product-handling.php:200
 #, php-format
 msgid "Coupon amount should be grater then or equal to %s"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:200
+#. 1: max amount
+#: admin/class-store-credit-product-handling.php:206
 #, php-format
 msgid "Coupon amount should be less then or equal to %s"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:88
+#: admin/report.php:344
+msgid "Coupon Code"
+msgstr ""
+
+#: admin/class-store-credit-product-handling.php:92
 msgid "Coupon expiry days"
 msgstr ""
 
-#: admin/basic.php:33 admin/reminder-email.php:39
+#: admin/basic.php:39 admin/reminder-email.php:43
 msgid "Coupon will expire on"
 msgstr ""
 
-#: admin/reminder-email.php:19
+#: admin/report.php:109 admin/report.php:343
+msgid "Creation Date"
+msgstr ""
+
+#: admin/report.php:347
+msgid "Credit Available"
+msgstr ""
+
+#: admin/reminder-email.php:23
 msgid "Credit expiry email"
 msgstr ""
 
-#: admin/reminder-email.php:33
+#: admin/reminder-email.php:37
 msgid "Credit expiry reminder Email labels"
 msgstr ""
 
@@ -116,54 +134,91 @@ msgstr ""
 msgid "Credit remaining"
 msgstr ""
 
+#: admin/report.php:348
+msgid "Credit Spend"
+msgstr ""
+
 #: admin/class-coupon.php:45
 msgid "Credit usage"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:68
+#: admin/report.php:349
+msgid "Credit used in Orders"
+msgstr ""
+
+#: admin/class-store-credit-product-handling.php:72
 msgid "Custom amount store credit"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:26
+#: admin/class-store-credit-product-handling.php:30
 msgid "Days to expire"
+msgstr ""
+
+#: admin/report.php:351
+msgid "Description"
 msgstr ""
 
 #: admin/class-coupon.php:73
 msgid "Disabled"
 msgstr ""
 
-#: admin/setting.php:27
+#: admin/setting.php:30
 msgid "Do not auto apply store credit"
 msgstr ""
 
-#: admin/basic.php:31 admin/reminder-email.php:37
+#: admin/report.php:135
+msgid "Download"
+msgstr ""
+
+#: admin/report.php:345
+msgid "Email"
+msgstr ""
+
+#: admin/basic.php:37 admin/reminder-email.php:41
 msgid "Email header"
 msgstr ""
 
-#: admin/class-coupon.php:65
+#: admin/class-coupon.php:65 admin/report.php:102
 msgid "Email id"
 msgstr ""
 
-#: public/class-discount-validation.php:48
+#. 1: billing email
+#: public/class-discount-validation.php:58
 #, php-format
 msgid "Email id %s is not associated with this coupon"
 msgstr ""
 
-#: admin/basic.php:27
+#: admin/basic.php:33
 msgid "Email labels"
 msgstr ""
 
-#: admin/basic.php:29 admin/reminder-email.php:35
+#: admin/basic.php:35 admin/reminder-email.php:39
 msgid "Email subject"
+msgstr ""
+
+#: admin/report.php:122
+msgid "End Date"
 msgstr ""
 
 #: admin/class-coupon.php:117
 msgid "Error in Store credit coupon"
 msgstr ""
 
+#: admin/report.php:110 admin/report.php:350
+msgid "Expiry Date"
+msgstr ""
+
 #: public/partials/store-credit.php:7 public/partials/store-credit.php:35
 #: public/partials/store-credit.php:38
 msgid "Expiry date"
+msgstr ""
+
+#: admin/report.php:129
+msgid "Filter"
+msgstr ""
+
+#: admin/report.php:107
+msgid "Filter By"
 msgstr ""
 
 #: admin/class-coupon.php:199
@@ -174,16 +229,31 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:440
+#: admin/class-store-credit-product-handling.php:455
 msgid "Generated Coupons"
 msgstr ""
 
-#: store-credit-for-woocommerce.php:94
+#: admin/basic.php:43
+msgid ""
+"Give a link of the page where user can read more about the credit score, If "
+"you do not add a link then Read more button will not be shown"
+msgstr ""
+
+#: store-credit-for-woocommerce.php:104
 msgid "GIVE SUGGESTION"
 msgstr ""
 
-#: admin/plugins.php:56
+#: admin/plugins.php:60
 msgid "GIVE SUGGESTIONS"
+msgstr ""
+
+#. 1: title
+#: includes/review.php:62
+#, php-format
+msgid ""
+"Hi there, You've been using <strong>%s</strong> on your site for a few days -"
+" I hope it's been helpful. If you're enjoying my plugin, would you mind "
+"rating it 5-stars to help spread the word?"
 msgstr ""
 
 #. Author URI of the plugin
@@ -194,12 +264,16 @@ msgstr ""
 msgid "https://piwebsolution.com/store-credit"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:179
+#: includes/review.php:69
+msgid "I would not"
+msgstr ""
+
+#: admin/class-store-credit-product-handling.php:183
 msgid "Incorrect product id"
 msgstr ""
 
-#: public/class-apply-coupon-overwrite.php:102
-#: public/class-discount-validation.php:39
+#: public/class-apply-coupon-overwrite.php:111
+#: public/class-discount-validation.php:44
 msgid "Insert email"
 msgstr ""
 
@@ -211,9 +285,18 @@ msgstr ""
 msgid "Insert the Gift coupons amount you want to sell"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:224
+#. 1: email id
+#: admin/class-store-credit-product-handling.php:231
 #, php-format
 msgid "Invalid email id %s"
+msgstr ""
+
+#: admin/report.php:389
+msgid "Invalid Request"
+msgstr ""
+
+#: includes/review.php:91
+msgid "Link has expired"
 msgstr ""
 
 #: admin/partials/data-panel.php:36
@@ -228,8 +311,8 @@ msgstr ""
 msgid "Max Store credit that can be used in one order"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:25
-#: admin/class-store-credit-product-handling.php:275
+#: admin/class-store-credit-product-handling.php:29
+#: admin/class-store-credit-product-handling.php:285
 msgid "Message"
 msgstr ""
 
@@ -243,6 +326,10 @@ msgstr ""
 
 #: admin/partials/data-panel.php:21
 msgid "Min store credit amount"
+msgstr ""
+
+#: admin/report.php:309
+msgid "Never"
 msgstr ""
 
 #: admin/class-coupon.php:83
@@ -265,36 +352,66 @@ msgstr ""
 msgid "PI Websolution"
 msgstr ""
 
-#: public/class-discount-validation.php:42
-msgid "Please insert Billing email id to use this coupon "
+#: public/class-discount-validation.php:47
+msgid "Please insert email id to use this coupon "
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:206
+#: store-credit-for-woocommerce.php:46
+msgid ""
+"Please Install and Activate WooCommerce plugin, without that this plugin "
+"cant work"
+msgstr ""
+
+#: admin/class-store-credit-product-handling.php:212
 msgid "Please select the amount given in the product"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:69
+#: admin/class-store-credit-product-handling.php:73
 msgid "Predefined store credit"
 msgstr ""
 
-#: admin/basic.php:39 admin/reminder-email.php:45 public/class-email.php:128
+#: admin/basic.php:45 admin/reminder-email.php:49 public/class-email.php:132
 #: public/class-reminder-email.php:112
 msgid "Read more"
+msgstr ""
+
+#: admin/basic.php:43 admin/reminder-email.php:47
+msgid "Read more button link"
+msgstr ""
+
+#: admin/basic.php:45 admin/reminder-email.php:49
+msgid "Read more button text"
 msgstr ""
 
 #: admin/templates/single-product/add-to-cart/add-to-cart.php:30
 msgid "Recipients email address"
 msgstr ""
 
-#: admin/plugins.php:50
+#: admin/plugins.php:54
 msgid "Related Plugins"
 msgstr ""
 
-#: admin/basic.php:80 admin/reminder-email.php:86 admin/setting.php:66
+#: includes/review.php:67
+msgid "Remind me later"
+msgstr ""
+
+#: admin/report.php:23
+msgid "Report"
+msgstr ""
+
+#: admin/class-coupon.php:207
+msgid "Restricted amount"
+msgstr ""
+
+#: includes/review.php:68
+msgid "Review Here"
+msgstr ""
+
+#: admin/basic.php:86 admin/reminder-email.php:90 admin/setting.php:69
 msgid "Save Option"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:135
+#: admin/class-store-credit-product-handling.php:139
 msgid "Select amount"
 msgstr ""
 
@@ -302,18 +419,26 @@ msgstr ""
 msgid "Send email"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:24
-#: admin/class-store-credit-product-handling.php:268
+#: admin/reminder-email.php:35
+msgid "Send expiry reminder email x days before expiry"
+msgstr ""
+
+#: admin/class-store-credit-product-handling.php:28
+#: admin/class-store-credit-product-handling.php:278
 msgid "Send from"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:23
-#: admin/class-store-credit-product-handling.php:261
+#: admin/reminder-email.php:33
+msgid "Send store credit expiring reminder email"
+msgstr ""
+
+#: admin/class-store-credit-product-handling.php:27
+#: admin/class-store-credit-product-handling.php:271
 #: admin/templates/single-product/add-to-cart/add-to-cart.php:29
 msgid "Send to"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:229
+#: admin/class-store-credit-product-handling.php:236
 msgid "Send to email id cant be left empty"
 msgstr ""
 
@@ -329,7 +454,7 @@ msgid ""
 "its balance finishes"
 msgstr ""
 
-#: store-credit-for-woocommerce.php:93
+#: store-credit-for-woocommerce.php:103
 msgid "Settings"
 msgstr ""
 
@@ -337,13 +462,17 @@ msgstr ""
 msgid "Specify the Gift coupon amount you want to sell E.G: 20 | 30 | 40"
 msgstr ""
 
+#: admin/report.php:116
+msgid "Start Date"
+msgstr ""
+
 #: admin/class-coupon.php:64
 msgid "State"
 msgstr ""
 
-#: admin/class-coupon.php:39 admin/class-store-credit-product-handling.php:75
-#: admin/class-store-credit-product-handling.php:81 admin/menu.php:30
-#: admin/menu.php:31 public/class-my-account.php:28
+#: admin/class-coupon.php:39 admin/class-store-credit-product-handling.php:79
+#: admin/class-store-credit-product-handling.php:85 admin/menu.php:32
+#: admin/menu.php:33 public/class-my-account.php:28
 msgid "Store credit"
 msgstr ""
 
@@ -351,11 +480,11 @@ msgstr ""
 msgid "Store credit code"
 msgstr ""
 
-#: admin/basic.php:19
+#: admin/basic.php:25
 msgid "Store credit email"
 msgstr ""
 
-#: admin/reminder-email.php:27
+#: admin/reminder-email.php:31
 msgid "Store Credit expiry reminder"
 msgstr ""
 
@@ -363,60 +492,64 @@ msgstr ""
 msgid "Store credit for woocommerce"
 msgstr ""
 
-#: admin/reminder-email.php:37 public/class-reminder-email.php:88
+#: admin/reminder-email.php:41 public/class-reminder-email.php:88
 msgid "Store credit of [amount] will expire on [expiry_date]"
 msgstr ""
 
-#: admin/reminder-email.php:39 public/class-reminder-email.php:116
+#: admin/reminder-email.php:43 public/class-reminder-email.php:116
 msgid "The coupon will expire on [expiry_date]"
 msgstr ""
 
-#: admin/basic.php:33 public/class-email.php:132
+#: admin/basic.php:39 public/class-email.php:136
 msgid "The coupon will expire on [expiry_date] date"
 msgstr ""
 
-#: public/class-apply-coupon-overwrite.php:102
+#: public/class-apply-coupon-overwrite.php:111
 msgid ""
 "This coupon is associated with an email id, so please insert your Email id"
 msgstr ""
 
-#: admin/basic.php:41 public/class-email.php:124
+#: admin/basic.php:47 public/class-email.php:128
 msgid "This credit can be used multiple times till its balance finishes"
 msgstr ""
 
-#: admin/reminder-email.php:47 public/class-reminder-email.php:108
+#: admin/reminder-email.php:51 public/class-reminder-email.php:108
 msgid ""
 "This credit can be used multiple times till its balance finishes or it "
 "expires"
 msgstr ""
 
-#: admin/basic.php:35 admin/reminder-email.php:41 public/class-email.php:119
+#: admin/basic.php:41 admin/reminder-email.php:45 public/class-email.php:123
 #: public/class-reminder-email.php:106
 msgid "To redeem your store credit use the following code during checkout"
 msgstr ""
 
-#: admin/basic.php:35 admin/reminder-email.php:41
+#: admin/basic.php:41 admin/reminder-email.php:45
 msgid "Top part description"
+msgstr ""
+
+#: admin/report.php:346
+msgid "Total Credit"
 msgstr ""
 
 #: admin/class-coupon.php:135
 msgid "Usage restriction >> Allowed emails cant be left empty"
 msgstr ""
 
-#: admin/basic.php:33 admin/reminder-email.php:39
+#: admin/basic.php:39 admin/reminder-email.php:43
 msgid ""
 "You can use short code [amount] for coupon discount amount and [code] for "
 "coupon code"
 msgstr ""
 
-#: admin/basic.php:35 admin/basic.php:41 admin/reminder-email.php:41
-#: admin/reminder-email.php:47
+#: admin/basic.php:41 admin/basic.php:47 admin/reminder-email.php:45
+#: admin/reminder-email.php:51
 msgid ""
 "You can use short code [amount] for coupon discount amount, [code] for "
 "coupon code and [description] for the description of the coupon"
 msgstr ""
 
-#: admin/basic.php:31 admin/reminder-email.php:37
+#: admin/basic.php:37 admin/reminder-email.php:41
 msgid ""
 "You can use short code [amount] for coupon discount amount, [code] for "
 "coupon code and [expiry_date] for the expiry date of the coupon"
@@ -426,30 +559,33 @@ msgstr ""
 msgid "You dont have any store credit"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:388
+#: admin/class-store-credit-product-handling.php:403
 msgid "You got a gift coupon"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:385
+#. 1: from email
+#: admin/class-store-credit-product-handling.php:399
 #, php-format
 msgid "You got a gift coupon from %s"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:387
+#. 1: amount 2: from email
+#: admin/class-store-credit-product-handling.php:397
+#, php-format
+msgid "You got a gift coupon of %1$s from %2$s"
+msgstr ""
+
+#. 1: amount 2: from email
+#: admin/class-store-credit-product-handling.php:402
 #, php-format
 msgid "You got a gift coupon of %s"
 msgstr ""
 
-#: admin/class-store-credit-product-handling.php:384
-#, php-format
-msgid "You got a gift coupon of %s from %s"
-msgstr ""
-
-#: admin/basic.php:31 public/class-email.php:97
+#: admin/basic.php:37 public/class-email.php:101
 msgid "You have been given [amount] credit"
 msgstr ""
 
-#: admin/basic.php:29 public/class-email.php:57
+#: admin/basic.php:35 public/class-email.php:61
 msgid "You have been given store credit"
 msgstr ""
 
@@ -457,6 +593,6 @@ msgstr ""
 msgid "Your name"
 msgstr ""
 
-#: admin/reminder-email.php:35 public/class-reminder-email.php:52
+#: admin/reminder-email.php:39 public/class-reminder-email.php:52
 msgid "Your store credit will expire on [expiry_date]"
 msgstr ""
