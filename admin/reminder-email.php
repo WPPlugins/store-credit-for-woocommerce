@@ -20,14 +20,29 @@ class pi_store_credit_reminder_email_options{
     function __construct($plugin_name){
         $this->plugin_name = $plugin_name;
 
-        $this->tab_name = __("Credit expiry email",'store-credit-for-woocommerce');
+        
+
+        add_action('admin_init', array($this,'initialize_settings'));
 
         
         $this->tab = sanitize_text_field(filter_input( INPUT_GET, 'tab'));
 
         $this->active_tab = $this->tab != "" ? $this->tab : 'default';
 
-        $this->settings = array(
+       
+
+        if($this->this_tab == $this->active_tab){
+            add_action($this->plugin_name.'_tab_content', array($this,'tab_content'));
+        }
+
+        add_action($this->plugin_name.'_tab', array($this,'tab'),1);
+
+        
+        
+    }
+
+    function initialize_settings(){
+         $this->settings = array(
             array('field'=>'title', 'class'=> 'bg-primary text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__("Store Credit expiry reminder", 'store-credit-for-woocommerce'), 'type'=>"setting_category"),
 
             array('field'=>'pi_store_credit_enable_expiry_email','desc'=>'Plugin will send a store credit expiring email to the customer', 'label'=>__('Send store credit expiring reminder email','store-credit-for-woocommerce'),'type'=>'switch', 'default'=> 1),
@@ -52,14 +67,7 @@ class pi_store_credit_reminder_email_options{
              
         );
 
-        if($this->this_tab == $this->active_tab){
-            add_action($this->plugin_name.'_tab_content', array($this,'tab_content'));
-        }
-
-        add_action($this->plugin_name.'_tab', array($this,'tab'),1);
-
         $this->register_settings();
-        
     }
 
     function register_settings(){   
@@ -71,6 +79,7 @@ class pi_store_credit_reminder_email_options{
     }
 
     function tab(){
+        $this->tab_name = __("Credit expiry email",'store-credit-for-woocommerce');
         ?>
         <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url(admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab )); ?>">
         <span class="dashicons dashicons-email"></span> <?php echo esc_html($this->tab_name); ?> 

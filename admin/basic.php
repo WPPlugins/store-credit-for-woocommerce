@@ -22,14 +22,24 @@ class pi_store_credit_basic_option{
     function __construct($plugin_name){
         $this->plugin_name = $plugin_name;
 
-        $this->tab_name = __("Store credit email",'store-credit-for-woocommerce');
-
-        
         $this->tab = sanitize_text_field(filter_input( INPUT_GET, 'tab'));
 
         $this->active_tab = $this->tab != "" ? $this->tab : 'default';
 
-        $this->settings = array(
+        add_action('admin_init', array($this,'initialize_settings'));
+
+       
+        if($this->this_tab == $this->active_tab){
+            add_action($this->plugin_name.'_tab_content', array($this,'tab_content'));
+        }
+
+        add_action($this->plugin_name.'_tab', array($this,'tab'),1);
+
+        
+    }
+
+    function initialize_settings(){
+         $this->settings = array(
             array('field'=>'title', 'class'=> 'bg-primary text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__("Email labels", 'store-credit-for-woocommerce'), 'type'=>"setting_category"),
 
             array('field'=>'pi_store_credit_email_subject', 'label'=>__('Email subject','store-credit-for-woocommerce'),'type'=>'text', 'default'=>__('You have been given store credit', 'store-credit-for-woocommerce'), 'desc'=>""),
@@ -47,15 +57,9 @@ class pi_store_credit_basic_option{
             array('field'=>'pi_store_credit_email_bottom_desc', 'label'=>__('Bottom part description','store-credit-for-woocommerce'),'type'=>'textarea', 'default'=>__('This credit can be used multiple times till its balance finishes', 'store-credit-for-woocommerce'), 'desc'=>__('You can use short code [amount] for coupon discount amount, [code] for coupon code and [description] for the description of the coupon', 'store-credit-for-woocommerce')),
              
         );
-
-        if($this->this_tab == $this->active_tab){
-            add_action($this->plugin_name.'_tab_content', array($this,'tab_content'));
-        }
-
-        add_action($this->plugin_name.'_tab', array($this,'tab'),1);
-
-        $this->register_settings();
         
+        $this->register_settings();
+
     }
 
     function register_settings(){   
@@ -67,6 +71,7 @@ class pi_store_credit_basic_option{
     }
 
     function tab(){
+        $this->tab_name = __("Store credit email",'store-credit-for-woocommerce');
         ?>
         <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab ) ); ?>">
         <span class="dashicons dashicons-email"></span> <?php echo esc_html( $this->tab_name ); ?> 

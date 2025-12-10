@@ -20,8 +20,6 @@ class pi_store_credit_report{
     function __construct($plugin_name){
         $this->plugin_name = $plugin_name;
 
-        $this->tab_name = __("Report",'store-credit-for-woocommerce');
-
         $this->tab = sanitize_text_field(filter_input( INPUT_GET, 'tab'));
 
         $this->active_tab = $this->tab != "" ? $this->tab : 'default';
@@ -53,6 +51,7 @@ class pi_store_credit_report{
     }
 
     function tab(){
+        $this->tab_name = __("Report",'store-credit-for-woocommerce');
         ?>
         <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab ) ); ?>">
         <span class="dashicons dashicons-filter"></span> <?php echo esc_html($this->tab_name); ?> 

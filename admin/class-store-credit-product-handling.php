@@ -24,10 +24,10 @@ class Pi_store_credit_product_type_handler{
     protected function __construct( ){
 
         $this->meta_labels = [
-            'pi_sc_emails' => __('Send to', 'store-credit-for-woocommerce'),
-            'pi_sc_from' => __('Send from', 'store-credit-for-woocommerce'),
-            'pi_sc_message' => __('Message', 'store-credit-for-woocommerce'),
-            'pi_sc_expiry_days' => __('Days to expire', 'store-credit-for-woocommerce')
+            'pi_sc_emails' => 'Send to',
+            'pi_sc_from' => 'Send from',
+            'pi_sc_message' =>'Message',
+            'pi_sc_expiry_days' => 'Days to expire'
         ];
 
         $this->message_size = 400;

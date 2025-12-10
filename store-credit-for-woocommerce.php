@@ -9,7 +9,7 @@
  * that starts the plugin.
  *
  * @link              https://piwebsolution.com
- * @since             1.0.49.76
+ * @since             1.0.49.77
  * @package           Store_Credit_For_Woocommerce
  *
  * @wordpress-plugin
@@ -17,7 +17,7 @@
  * Requires Plugins:   woocommerce
  * Plugin URI:        https://piwebsolution.com/store-credit
  * Description:       Offer store credit 
- * Version:           1.0.49.76
+ * Version:           1.0.49.77
  * Author:            PI Websolution
  * Author URI:        https://piwebsolution.com
  * License:           GPL-2.0+
@@ -63,10 +63,10 @@ add_action( 'before_woocommerce_init', function() {
 
 /**
  * Currently plugin version.
- * Start at version 1.0.49.76 and use SemVer - https://semver.org
+ * Start at version 1.0.49.77 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.49.76' );
+define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.49.77' );
 
 /**
  * The code that runs during plugin activation.
@@ -114,7 +114,7 @@ if(!function_exists('pisol_store_credit_plugin_link')){
  * then kicking off the plugin from this point in the file does
  * not affect the page life cycle.
  *
- * @since    1.0.49.76
+ * @since    1.0.49.77
  */
 function run_store_credit_for_woocommerce() {
 

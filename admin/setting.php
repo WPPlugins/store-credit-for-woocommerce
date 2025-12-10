@@ -19,17 +19,11 @@ class pi_store_credit_settings{
     function __construct($plugin_name){
         $this->plugin_name = $plugin_name;
 
-        $this->tab_name = __("Basic setting",'store-credit-for-woocommerce');
-
         $this->tab = sanitize_text_field(filter_input( INPUT_GET, 'tab'));
 
         $this->active_tab = $this->tab != "" ? $this->tab : 'default';
 
-        $this->settings = array(
-            
-            array('field'=>'pi_store_credit_auto_apply', 'label'=>__('Auto apply store credit','store-credit-for-woocommerce'),'type'=>'select', 'default'=>'yes-max', 'desc'=>__('Auto apply the store credit for logged in customer','store-credit-for-woocommerce'), 'value'=> ['no' => __("Do not auto apply store credit", 'store-credit-for-woocommerce'), 'yes-max' => __('Auto apply store credit with max balance','store-credit-for-woocommerce')]),
-             
-        );
+        add_action('admin_init', array($this,'initialize_settings'));
 
         if($this->this_tab == $this->active_tab){
             add_action($this->plugin_name.'_tab_content', array($this,'tab_content'));
@@ -37,8 +31,18 @@ class pi_store_credit_settings{
 
         add_action($this->plugin_name.'_tab', array($this,'tab'),1);
 
-        $this->register_settings();
         
+        
+    }
+
+    function initialize_settings(){
+        $this->settings = array(
+            
+            array('field'=>'pi_store_credit_auto_apply', 'label'=>__('Auto apply store credit','store-credit-for-woocommerce'),'type'=>'select', 'default'=>'yes-max', 'desc'=>__('Auto apply the store credit for logged in customer','store-credit-for-woocommerce'), 'value'=> ['no' => __("Do not auto apply store credit", 'store-credit-for-woocommerce'), 'yes-max' => __('Auto apply store credit with max balance','store-credit-for-woocommerce')]),
+             
+        );
+
+        $this->register_settings();
     }
 
     function register_settings(){   
@@ -50,6 +54,7 @@ class pi_store_credit_settings{
     }
 
     function tab(){
+        $this->tab_name = __("Basic setting",'store-credit-for-woocommerce');
         ?>
         <a class=" pi-side-menu  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url(admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab )); ?>">
         <span class="dashicons dashicons-dashboard"></span> <?php echo esc_html($this->tab_name); ?> 
