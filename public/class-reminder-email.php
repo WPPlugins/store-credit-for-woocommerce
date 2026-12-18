@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 class pi_store_credit_reminder_email{
     function __construct( $coupon_id, $email_id ){
@@ -50,7 +53,7 @@ class pi_store_credit_reminder_email{
 
     function get_subject(){
         $subject = get_option('pi_store_credit_expiry_email_subject', __('Your store credit will expire on [expiry_date]', 'store-credit-for-woocommerce'));
-        $subject = strip_tags($this->replaceDetails( $subject ));
+        $subject = wp_strip_all_tags($this->replaceDetails( $subject ));
         return $subject;
     }
 

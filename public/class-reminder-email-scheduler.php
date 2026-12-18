@@ -1,4 +1,7 @@
-<?php 
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 class pi_store_credit_reminder_email_scheduler{
 
@@ -78,7 +81,7 @@ class pi_store_credit_reminder_email_scheduler{
 
         $current_date = current_time('Y-m-d');
 
-        $reminder_date = date('Y-m-d', strtotime("+ $expiring_after_days days", strtotime($current_date)));
+        $reminder_date = wp_date('Y-m-d', strtotime("+ $expiring_after_days days", strtotime($current_date)));
         //error_log('Reminder date: '.$reminder_date);
         $date_obj = new WC_DateTime( $reminder_date );
         return $date_obj->getTimestamp();

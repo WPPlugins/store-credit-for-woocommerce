@@ -9,7 +9,7 @@
  * that starts the plugin.
  *
  * @link              https://piwebsolution.com
- * @since             1.0.49.77
+ * @since             1.0.62
  * @package           Store_Credit_For_Woocommerce
  *
  * @wordpress-plugin
@@ -17,14 +17,14 @@
  * Requires Plugins:   woocommerce
  * Plugin URI:        https://piwebsolution.com/store-credit
  * Description:       Offer store credit 
- * Version:           1.0.49.77
+ * Version:           1.0.62
  * Author:            PI Websolution
  * Author URI:        https://piwebsolution.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       store-credit-for-woocommerce
  * Domain Path:       /languages
- * WC tested up to: 10.3.5
+ * WC tested up to: 11.3
  */
 
 // If this file is called directly, abort.
@@ -43,7 +43,7 @@ if( ! is_plugin_active( 'woocommerce/woocommerce.php') ){
 		function pi_store_credit_error_notice() {
 			?>
 			<div class="error notice">
-				<p><?php _e( 'Please Install and Activate WooCommerce plugin, without that this plugin cant work','store-credit-for-woocommerce'); ?></p>
+				<p><?php esc_html_e( 'Please Install and Activate WooCommerce plugin, without that this plugin cant work','store-credit-for-woocommerce'); ?></p>
 			</div>
 			<?php
 		}
@@ -63,10 +63,10 @@ add_action( 'before_woocommerce_init', function() {
 
 /**
  * Currently plugin version.
- * Start at version 1.0.49.77 and use SemVer - https://semver.org
+ * Start at version 1.0.62 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.49.77' );
+define( 'STORE_CREDIT_FOR_WOOCOMMERCE_VERSION', '1.0.62' );
 
 /**
  * The code that runs during plugin activation.
@@ -114,7 +114,7 @@ if(!function_exists('pisol_store_credit_plugin_link')){
  * then kicking off the plugin from this point in the file does
  * not affect the page life cycle.
  *
- * @since    1.0.49.77
+ * @since    1.0.62
  */
 function run_store_credit_for_woocommerce() {
 

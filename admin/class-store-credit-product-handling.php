@@ -424,21 +424,34 @@ class Pi_store_credit_product_type_handler{
         return $coupon;
     }
 
-    function randomCouponCode($length = 6){
+    function randomCouponCode( $length = 16 ) {
         $prefix = 'sc-';
+        $length = max( 16, (int) $length );          // callers can't force a weak length
+        $chars  = 'abcdefghjkmnpqrstuvwxyz23456789'; // 31 symbols, no look-alikes (0/o, 1/l/i)
+        $max    = strlen( $chars ) - 1;
 
-        $timestamp = current_time( 'timestamp' );
+        for ( $attempt = 0; $attempt < 10; $attempt++ ) {
+            $raw = '';
+            for ( $i = 0; $i < $length; $i++ ) {
+                $raw .= $chars[ random_int( 0, $max ) ];
+            }
 
-        $md5 = md5($timestamp);
+            // Groups of 4 for readability: sc-abcd-efgh-jkmn-pqrs
+            $code = $prefix . implode( '-', str_split( $raw, 4 ) );
 
-        $final = substr( str_shuffle( $md5 ),  0, $length );
+            // Never reuse an existing coupon code
+            if ( ! wc_get_coupon_id_by_code( $code ) ) {
+                return $code;
+            }
+        }
 
-        return $prefix.$final;
+        // Practically unreachable, and still cryptographically secure
+        return $prefix . bin2hex( random_bytes( 16 ) );
     }
 
     function expiryDate( $expire_after_days ){
         $today = current_time( 'Y/m/d');
-        $expiry = date('d-m-Y', strtotime("+{$expire_after_days} days", strtotime($today)));
+        $expiry = wp_date('d-m-Y', strtotime("+{$expire_after_days} days", strtotime($today)));
         return $expiry;
     }
 

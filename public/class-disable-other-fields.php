@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Disable other fields that we are not using for our coupon type
  */
@@ -29,42 +32,6 @@ class pi_store_credit_disable_other_fields{
         add_filter( 'woocommerce_coupon_get_usage_limit_per_user', [$this, 'usage_limit_per_user'], 10, 2);
     }
 
-    function free_shipping( $val, $coupon ){
-        if( ! Pi_store_credit_discount::isCreditCoupon( $coupon->get_id() ) ) return $val;
-
-        return ;
-    }
-
-    static function exclude_sale_items($val, $coupon){
-        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
-            
-        return;
-    }
-
-    static function product_ids($val, $coupon){
-        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
-            
-        return [];
-    }
-
-    static function excluded_product_ids($val, $coupon){
-        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
-            
-        return [];
-    }
-
-    static function product_categories($val, $coupon){
-        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
-            
-        return [];
-    }
-
-    static function excluded_product_categories($val, $coupon){
-        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
-            
-        return [];
-    }
-
     static function usage_limit($val, $coupon){
         if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
             
@@ -81,6 +48,42 @@ class pi_store_credit_disable_other_fields{
         if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
             
         return;
+    }
+
+    function free_shipping( $val, $coupon ){
+        if( ! Pi_store_credit_discount::isCreditCoupon( $coupon->get_id() ) ) return $val;
+
+        return ;
+    }
+
+    static function exclude_sale_items($val, $coupon){
+        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
+            
+        return;
+    }
+
+    static function product_categories($val, $coupon){
+        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
+            
+        return [];
+    }
+
+    static function excluded_product_categories($val, $coupon){
+        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
+            
+        return [];
+    }
+
+    static function product_ids($val, $coupon){
+        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
+            
+        return [];
+    }
+
+    static function excluded_product_ids($val, $coupon){
+        if( ! Pi_store_credit_discount::isCreditCoupon($coupon->get_id()) ) return $val;
+            
+        return [];
     }
 
 }

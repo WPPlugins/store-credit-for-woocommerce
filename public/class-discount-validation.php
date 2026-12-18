@@ -41,10 +41,10 @@ class Pi_store_credit_discount_validation{
         
         $billing_email_id = $this->getEmailId( $coupon, $discount );
 
-        $button = '<button class="pi-open">'.__('Insert email', 'store-credit-for-woocommerce').'</button>';
+        $button = '<button class="pi-open">'.esc_html__('Insert email', 'store-credit-for-woocommerce').'</button>';
 
         if(empty($billing_email_id)){
-            throw new Exception( __('Please insert email id to use this coupon ', 'store-credit-for-woocommerce').$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
+            throw new Exception( esc_html__('Please insert email id to use this coupon ', 'store-credit-for-woocommerce').$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
         }
 
         $coupon_email_id = get_post_meta($coupon->get_id(), 'customer_email', true);
@@ -55,7 +55,7 @@ class Pi_store_credit_discount_validation{
 
         if(empty( $coupon_email_id ) || !in_array( $billing_email_id, $coupon_email_id)){
             /* translators: 1: billing email */
-            throw new Exception( sprintf(__('Email id %s is not associated with this coupon','store-credit-for-woocommerce'), $billing_email_id).$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
+            throw new Exception( sprintf(esc_html__('Email id %s is not associated with this coupon','store-credit-for-woocommerce'), $billing_email_id).$button, WC_Coupon::E_WC_COUPON_NOT_YOURS_REMOVED);
         }
     }
 

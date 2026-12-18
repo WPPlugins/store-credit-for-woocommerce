@@ -18,23 +18,21 @@ jQuery(function ($) {
         var email_id = $('#email_id').val();
         var coupon = $('#coupon').val();
         var page = 1; // Start from page 1
-        var file_name = '';
-        
     
         var button = $(this);
         var old_content = button.text();
         button.text('Processing');
     
-        function downloadInChunks(page, file_name) {
+        function downloadInChunks(page) {
             var data = {
                 'action': 'pi_download_report',
+                'nonce': pi_report_obj.nonce,
                 'start_date': start_date,
                 'end_date': end_date,
                 'filter_by': filter_by,
                 'email_id': email_id,
                 'coupon': coupon,
-                'pi_coupon_report_page': page,
-                'file_name': file_name
+                'pi_coupon_report_page': page
             };
             // Update the page number in the request data
             data.pi_coupon_report_page = page;
@@ -58,26 +56,25 @@ jQuery(function ($) {
                             button.prop('disabled', false);
                         } else {
                             // Not complete, process the next batch
-                            downloadInChunks(response.data.next_page, response.data.file_name);
+                            downloadInChunks(response.data.next_page);
                             button.text('Processing ' + page);
                         }
                     } else {
+                        button.text(old_content);
+                        button.prop('disabled', false);
                         alert(response.data.message);
                     }
                 },
                 error: function() {
-                    alert('Something went wrong. Please try again later.');
-                }
-            }).always(function () {
-                if (response.data.complete) {
                     button.text(old_content);
                     button.prop('disabled', false);
+                    alert('Something went wrong. Please try again later.');
                 }
             });
         }
     
         // Start downloading in chunks from page 1
-        downloadInChunks(1, file_name);
+        downloadInChunks(1);
     });
     
 

@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 class pi_store_credit_admin_menu{
 
@@ -46,6 +49,14 @@ class pi_store_credit_admin_menu{
         wp_enqueue_script( $this->plugin_name.'-data-table-core', plugin_dir_url( __FILE__ ) . 'js/datatables.min.js', array( 'jquery' ), $this->version, false );
 
         wp_enqueue_script( $this->plugin_name.'-table-script', plugin_dir_url( __FILE__ ) . 'js/table-script.js', array( 'jquery', $this->plugin_name.'-data-table-core' ), $this->version, false );
+
+        wp_localize_script(
+            $this->plugin_name.'-table-script',
+            'pi_report_obj',
+            array(
+                'nonce' => wp_create_nonce( 'pi_download_report' ),
+            )
+        );
 
 		wp_enqueue_style( $this->plugin_name.'-data-table-core', plugin_dir_url( __FILE__ ) . 'css/datatables.min.css', array(), $this->version, 'all' );
     }

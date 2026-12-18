@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 class pi_store_credit_email{
     public $coupon_id;
@@ -62,7 +65,7 @@ class pi_store_credit_email{
         }else{
             $subject = $this->coupon_data['subject'];
         }
-        $subject = strip_tags($this->replaceDetails( $subject ));
+        $subject = wp_strip_all_tags($this->replaceDetails( $subject ));
         return $subject;
     }
 

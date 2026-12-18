@@ -34,12 +34,7 @@ class Store_Credit_For_Woocommerce_i18n {
 	 */
 	public function load_plugin_textdomain() {
 
-		load_plugin_textdomain(
-			'store-credit-for-woocommerce',
-			false,
-			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
-		);
-
+		
 	}
 
 

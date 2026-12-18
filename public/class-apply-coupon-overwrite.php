@@ -108,7 +108,7 @@ class Pi_store_credit_apply_coupon_overwrite{
         ?>
         <ul class="woocommerce-error pi-trigger-email-form" role="alert">
 			<li>
-			<?php _e('This coupon is associated with an email id, so please insert your Email id', 'store-credit-for-woocommerce'); ?><button class="button pi-open"><?php _e('Insert email', 'store-credit-for-woocommerce'); ?></button>		
+			<?php esc_html_e('This coupon is associated with an email id, so please insert your Email id', 'store-credit-for-woocommerce'); ?><button class="button pi-open"><?php esc_html_e('Insert email', 'store-credit-for-woocommerce'); ?></button>		
             </li>
 	    </ul>
         <?php

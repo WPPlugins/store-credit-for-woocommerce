@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 class pi_store_credit_report{
 
@@ -245,8 +248,8 @@ class pi_store_credit_report{
 
         if(!empty($start_date) && !empty($end_date)){
             //make sure date are in correct format
-            $start_date = date('Y-m-d', strtotime($start_date));
-            $end_date = date('Y-m-d', strtotime($end_date));
+            $start_date = wp_date('Y-m-d', strtotime($start_date));
+            $end_date = wp_date('Y-m-d', strtotime($end_date));
 
             if($filter_by == 'creation-date'){
                 $args['date_query'] = [
@@ -388,6 +391,8 @@ class pi_store_credit_report{
             wp_send_json_error(array('message' => __('Invalid Request','store-credit-for-woocommerce')));
         }
 
+        check_ajax_referer( 'pi_download_report', 'nonce' );
+
        $coupon = '';
        if(isset($_POST['coupon']) && !empty($_POST['coupon'])){
            $coupon = sanitize_text_field($_POST['coupon']);
@@ -419,6 +424,29 @@ class pi_store_credit_report{
             $page = 1;
         }
 
+        // File name is generated server side only, it is never taken from the request.
+        $tkey = 'pi_coupon_export_' . get_current_user_id();
+        $upload_dir = wp_upload_dir();
+
+        if ( $page === 1 ) {
+            $file_name = 'coupon-export-' . wp_generate_password(20, false) . '.csv';
+            set_transient($tkey, $file_name, 15 * MINUTE_IN_SECONDS);
+            wp_schedule_single_event(time() + 15 * MINUTE_IN_SECONDS, 'pi_delete_report_file_event', array($file_name)); // name only, not path
+        } else {
+            $file_name = get_transient($tkey);
+            if ( ! $file_name ) {
+                wp_send_json_error(['message' => __('Export expired, please start again','store-credit-for-woocommerce')]);
+            }
+        }
+
+        $file_path = trailingslashit($upload_dir['basedir']) . $file_name;
+        $file_url = trailingslashit($upload_dir['baseurl']) . $file_name;
+
+        if ( $page > 1 && ! file_exists($file_path) ) {
+            delete_transient($tkey);
+            wp_send_json_error(['message' => __('Export expired, please start again','store-credit-for-woocommerce')]);
+        }
+
         $count = $page * $per_page;     
          
         $all_coupons_ids = $this->get_all_store_credit($page, $per_page, $coupon, $email_id, $filter_by, $start_date, $end_date);
@@ -437,31 +465,34 @@ class pi_store_credit_report{
             }
         }
 
-        $file_name = isset($_POST['file_name']) && !empty($_POST['file_name']) ? sanitize_text_field($_POST['file_name']) : 'coupon-export-' . time() . '.csv';
+        if ( $page === 1 || ! $finished ) {
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+            $file = fopen($file_path, $page === 1 ? 'w' : 'a');  // 'w' mode for first page, 'a' for appending later
+            if ( ! $file ) {
+                delete_transient($tkey);
+                wp_send_json_error(['message' => __('Unable to create the export file, please try again','store-credit-for-woocommerce')]);
+            }
+            if ($page === 1) {
+                $columns = $this->table_columns();
+                fputcsv($file, $columns); // Add headers only on the first page
+            }
 
-        $file_path = WP_CONTENT_DIR . '/uploads/'.$file_name;
+            foreach($usage_data as $data){
+                fputcsv($file, $data);
+            }
 
-        if (!wp_next_scheduled('pi_delete_report_file_event', array($file_path))) {
-            wp_schedule_single_event(time() + 900, 'pi_delete_report_file_event', array($file_path));
+            // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+            fclose($file);
         }
 
-        $file = fopen($file_path, $page === 1 ? 'w' : 'a');  // 'w' mode for first page, 'a' for appending later
-        if ($page === 1) {
-            $columns = $this->table_columns();
-            fputcsv($file, $columns); // Add headers only on the first page
+        if ( $finished ) {
+            delete_transient($tkey);
         }
 
-        foreach($usage_data as $data){
-            fputcsv($file, $data);
-        }
-
-        fclose($file);
-        
         wp_send_json_success([
-            'next_page'    => $finished ? 0 : $page + 1, 
-            'complete' => $finished, 
-            'file_url' => home_url('/wp-content/uploads/'.$file_name),
-            'file_name' => $file_name,
+            'next_page'    => $finished ? 0 : $page + 1,
+            'complete' => $finished,
+            'file_url' => $file_url,
             'extracted' => $count
         ]);
     
@@ -471,9 +502,15 @@ class pi_store_credit_report{
         return '"' . str_replace('"', '""', $value) . '"';
     }
 
-    function pi_delete_report_file($file_path) {
-        if(file_exists($file_path)) {
-            unlink($file_path); // Delete the file
+    function pi_delete_report_file($file_name) {
+        $file_name = basename($file_name); // events queued by older versions hold a full path
+        if (!preg_match('/^coupon-export-[A-Za-z0-9]+\.csv$/', $file_name)) {
+            return;
+        }
+        $upload_dir = wp_upload_dir();
+        $path = trailingslashit($upload_dir['basedir']) . $file_name;
+        if(file_exists($path)) {
+            wp_delete_file($path); // Delete the file
         }
     }
 
